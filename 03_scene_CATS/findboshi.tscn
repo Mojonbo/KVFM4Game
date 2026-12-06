@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://ukfqni2kno3n"]
+
+[ext_resource type="Script" uid="uid://bxw4mkxq4l8d6" path="res://03_scene_CATS/findboshi.gd" id="1_6ch1o"]
+[ext_resource type="Script" uid="uid://dtbr601sp7qcq" path="res://03_scene_CATS/tres/cats_tres.gd" id="2_yngby"]
+[ext_resource type="Resource" uid="uid://cur1nj7idklft" path="res://03_scene_CATS/tres/1_1.tres" id="3_t2ich"]
+[ext_resource type="Resource" uid="uid://xlh0v7u54wte" path="res://03_scene_CATS/tres/1_2.tres" id="4_o00f1"]
+[ext_resource type="Resource" uid="uid://24emg2tj0dla" path="res://03_scene_CATS/tres/1_3.tres" id="5_eh08q"]
+[ext_resource type="Texture2D" uid="uid://c40415juaeplt" path="res://03_scene_CATS/graphics_2d/cursor.png" id="6_t2ich"]
+[ext_resource type="Texture2D" uid="uid://beyg2dcsondqi" path="res://03_scene_CATS/graphics_2d/circ1.png" id="8_w1oem"]
+[ext_resource type="Texture2D" uid="uid://bglkski21gj8k" path="res://03_scene_CATS/graphics_2d/circ2.png" id="9_wr0jp"]
+[ext_resource type="Texture2D" uid="uid://b50am4q8a5a80" path="res://03_scene_CATS/graphics_2d/circ3.png" id="10_pxe0f"]
+[ext_resource type="Texture2D" uid="uid://b8bm3otaabqpc" path="res://03_scene_CATS/graphics_2d/x1.png" id="11_i43l1"]
+[ext_resource type="Texture2D" uid="uid://d2ffx6aa66xda" path="res://03_scene_CATS/graphics_2d/x2.png" id="12_1sbl7"]
+[ext_resource type="Texture2D" uid="uid://cvbt5hkmrgckb" path="res://03_scene_CATS/graphics_2d/x3.png" id="13_0juuf"]
+[ext_resource type="Texture2D" uid="uid://ckhiqg0dadwtx" path="res://03_scene_CATS/graphics_2d/x4.png" id="14_cnxih"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3lwp1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_w1oem")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wr0jp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_pxe0f")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_le3q8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_i43l1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_1sbl7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_0juuf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_cnxih")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Findboshi" type="CanvasLayer" unique_id=861717242]
+script = ExtResource("1_6ch1o")
+cat_tres = Array[ExtResource("2_yngby")]([ExtResource("3_t2ich"), ExtResource("4_o00f1"), ExtResource("5_eh08q")])
+time_allowed = 4.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2013809208]
+custom_maximum_size = Vector2(1280, 720)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=384143473]
+position = Vector2(640, 100)
+texture = ExtResource("6_t2ich")
+centered = false
+
+[node name="circle" type="AnimatedSprite2D" parent="." unique_id=941139953]
+visible = false
+position = Vector2(536.00006, 160)
+scale = Vector2(1.5049999, 1.5049999)
+sprite_frames = SubResource("SpriteFrames_3lwp1")
+frame = 2
+frame_progress = 1.0
+
+[node name="x" type="AnimatedSprite2D" parent="." unique_id=313063359]
+visible = false
+position = Vector2(779, 249)
+sprite_frames = SubResource("SpriteFrames_le3q8")
+frame = 3
+frame_progress = 1.0

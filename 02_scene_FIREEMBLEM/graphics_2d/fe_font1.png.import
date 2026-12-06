@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://bwe5uomebib4s"
+path="res://.godot/imported/fe_font1.png-5f7d90deeae62def0275e11c25717ad4.fontdata"
+
+[deps]
+
+source_file="res://02_scene_FIREEMBLEM/graphics_2d/fe_font1.png"
+dest_files=["res://.godot/imported/fe_font1.png-5f7d90deeae62def0275e11c25717ad4.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("65-72 -3", "73-73 -4", "74-90 -2", "33", "63", "44", "46", "97-98 -2", "99-101 -2", "102-102 -3", "103-104 -3", "105-108 -6", "109-113 -3", "114-116 -4", "117-122 -2", "58", "47", "38", "45", "49-57", "48", "32-32 -4")
+kerning_pairs=PackedStringArray()
+columns=15
+rows=5
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(0, 0, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=1

@@ -41,17 +41,11 @@ _data = {
 &"spin": SubResource("Animation_w3dqw")
 }
 
-[node name="ExampleCow" type="Control" unique_id=636304459]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ExampleCow" type="CanvasLayer" unique_id=553063958]
 script = ExtResource("1_kxj6f")
+time_allowed = 4.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=553033467]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -60,7 +54,6 @@ grow_vertical = 2
 texture = ExtResource("1_fua8q")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=2067696279]
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

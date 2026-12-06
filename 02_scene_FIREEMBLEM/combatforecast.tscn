@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://toplmu3v6ntm"]
+
+[ext_resource type="Texture2D" uid="uid://difvvxbr1ocnf" path="res://02_scene_FIREEMBLEM/graphics_2d/combatforecast.png" id="1_wveiu"]
+[ext_resource type="Script" uid="uid://ca3btqynk3iuq" path="res://02_scene_FIREEMBLEM/forecast.gd" id="2_7mlaf"]
+[ext_resource type="Texture2D" uid="uid://bn6cxom8po1mw" path="res://02_scene_FIREEMBLEM/graphics_2d/items.png" id="3_hre2l"]
+[ext_resource type="FontFile" uid="uid://bwe5uomebib4s" path="res://02_scene_FIREEMBLEM/graphics_2d/fe_font1.png" id="4_iteky"]
+[ext_resource type="Resource" uid="uid://bp26ap5rpr771" path="res://02_scene_FIREEMBLEM/tres/ironsword.tres" id="4_qung2"]
+[ext_resource type="Texture2D" uid="uid://cvisjoutqx5vt" path="res://02_scene_FIREEMBLEM/graphics_2d/trianglearrows.png" id="5_qung2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks8v0"]
+atlas = ExtResource("3_hre2l")
+region = Rect2(205, 205, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp1t8"]
+atlas = ExtResource("5_qung2")
+region = Rect2(21, 0, 7, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsswt"]
+atlas = ExtResource("5_qung2")
+region = Rect2(28, 0, 7, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lc1wh"]
+atlas = ExtResource("5_qung2")
+region = Rect2(35, 0, 7, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0qj3"]
+atlas = ExtResource("5_qung2")
+region = Rect2(0, 0, 7, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5the1"]
+atlas = ExtResource("5_qung2")
+region = Rect2(7, 0, 7, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abs40"]
+atlas = ExtResource("5_qung2")
+region = Rect2(14, 0, 7, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7dxwt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp1t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsswt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lc1wh")
+}],
+"loop": 1,
+"name": &"effective",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0qj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5the1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abs40")
+}],
+"loop": 1,
+"name": &"ineffective",
+"speed": 6.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hre2l"]
+atlas = ExtResource("3_hre2l")
+region = Rect2(205, 205, 16, 16)
+
+[node name="Forecast" type="TextureRect" unique_id=1566156308]
+z_index = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 81.0
+offset_bottom = 129.0
+texture = ExtResource("1_wveiu")
+stretch_mode = 2
+script = ExtResource("2_7mlaf")
+ally_wep = ExtResource("4_qung2")
+enemy_wep = ExtResource("4_qung2")
+
+[node name="icon" type="TextureRect" parent="." unique_id=2134426182]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 20.0
+offset_bottom = 19.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_ks8v0")
+stretch_mode = 2
+
+[node name="allyname" type="Label" parent="." unique_id=1301593041]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 6.0
+offset_right = 64.0
+offset_bottom = 19.0
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "Ribbed"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="topweptri" type="AnimatedSprite2D" parent="." unique_id=1641460361]
+z_index = 2
+position = Vector2(15, 8)
+sprite_frames = SubResource("SpriteFrames_7dxwt")
+animation = &"effective"
+centered = false
+
+[node name="enemyname" type="Label" parent="." unique_id=1268178234]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 86.0
+offset_right = 46.0
+offset_bottom = 99.0
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "Ribbed"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="enemywepname" type="Label" parent="." unique_id=1470442794]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 102.0
+offset_right = 56.0
+offset_bottom = 115.0
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "Iron lance"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="enemyicon" type="TextureRect" parent="." unique_id=364055225]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 84.0
+offset_right = 69.0
+offset_bottom = 100.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_hre2l")
+stretch_mode = 2
+
+[node name="botweptri" type="AnimatedSprite2D" parent="." unique_id=1025715069]
+z_index = 2
+position = Vector2(63, 89)
+sprite_frames = SubResource("SpriteFrames_7dxwt")
+animation = &"effective"
+centered = false
+
+[node name="allystats" type="VBoxContainer" parent="." unique_id=1579521691]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 22.0
+offset_right = 70.0
+offset_bottom = 84.0
+theme_override_constants/separation = 3
+
+[node name="hp" type="Label" parent="allystats" unique_id=413124532]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "--"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="mt" type="Label" parent="allystats" unique_id=1144844564]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "--"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="hit" type="Label" parent="allystats" unique_id=259630217]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "--"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="crit" type="Label" parent="allystats" unique_id=414280251]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "--"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="enemystats" type="VBoxContainer" parent="." unique_id=620321101]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 22.0
+offset_right = 24.0
+offset_bottom = 84.0
+theme_override_constants/separation = 3
+
+[node name="hp" type="Label" parent="enemystats" unique_id=237698733]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "--"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="mt" type="Label" parent="enemystats" unique_id=1005711990]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "--"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="hit" type="Label" parent="enemystats" unique_id=1695125790]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "--"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="crit" type="Label" parent="enemystats" unique_id=40863802]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_iteky")
+text = "--"
+horizontal_alignment = 1
+vertical_alignment = 2

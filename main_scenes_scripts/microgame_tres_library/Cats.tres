@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MicrogameLoader" format=3 uid="uid://d2oaf31tnnf42"]
+
+[ext_resource type="Script" uid="uid://cslv1ja220t0a" path="res://resource_scripts/microgame.gd" id="1_nod68"]
+
+[resource]
+script = ExtResource("1_nod68")
+microgame_name = "GenoBoshi"
+category_tags = Array[int]([1])
+microgame_dir_path = "res://03_scene_CATS/findboshi.tscn"
+instruction_text = "Find Boshi!"
+metadata/_custom_type_script = "uid://cslv1ja220t0a"

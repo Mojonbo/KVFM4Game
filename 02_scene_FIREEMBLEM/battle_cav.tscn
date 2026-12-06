@@ -1,0 +1,350 @@
+[gd_scene format=3 uid="uid://cttvpsodksbq1"]
+
+[ext_resource type="Texture2D" uid="uid://brdsbb7ibdprg" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_01.png" id="2_0nnbw"]
+[ext_resource type="Script" uid="uid://btdgugtnig2j0" path="res://02_scene_FIREEMBLEM/battlesprite.gd" id="2_aw23r"]
+[ext_resource type="Texture2D" uid="uid://3qsohwq8d50" path="res://02_scene_FIREEMBLEM/graphics_2d/cav_palette.png" id="3_og2cu"]
+[ext_resource type="Texture2D" uid="uid://davnw4j6g4gra" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_02.png" id="3_xk7dh"]
+[ext_resource type="Texture2D" uid="uid://1p5rwhvthhnv" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_03.png" id="4_s4mag"]
+[ext_resource type="Texture2D" uid="uid://c4rhx255ayvuq" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_04.png" id="5_og2cu"]
+[ext_resource type="Texture2D" uid="uid://btshid61l01io" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_05.png" id="6_n6a11"]
+[ext_resource type="Texture2D" uid="uid://b0dd7ao58h1op" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_06.png" id="7_lgcsj"]
+[ext_resource type="Texture2D" uid="uid://bo4oa01r5s3lt" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_07.png" id="8_hfvmk"]
+[ext_resource type="Texture2D" uid="uid://cj5hjxm4qryor" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_08.png" id="9_l424b"]
+[ext_resource type="Texture2D" uid="uid://d1f7s5vurluxx" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_09.png" id="10_grd6h"]
+[ext_resource type="Texture2D" uid="uid://iwfvp17svi1n" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_10.png" id="11_wwsr4"]
+[ext_resource type="Texture2D" uid="uid://c3ih0yw3rynwx" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_11.png" id="12_606kg"]
+[ext_resource type="Texture2D" uid="uid://ccnke4l2j7f81" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_11b.png" id="13_f0dmh"]
+[ext_resource type="Texture2D" uid="uid://4uxplkcofyup" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_12.png" id="14_8was3"]
+[ext_resource type="Texture2D" uid="uid://dyhfexnaeibx7" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_13c.png" id="15_y6m3k"]
+[ext_resource type="Texture2D" uid="uid://c18oqc16y1ui3" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_14.png" id="16_pbxd5"]
+[ext_resource type="Texture2D" uid="uid://cqmlpmdc6cq6t" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_15.png" id="17_gu46e"]
+[ext_resource type="Texture2D" uid="uid://kb7xnmnjvfu7" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s01.png" id="18_7hvb7"]
+[ext_resource type="Texture2D" uid="uid://b4sxfbci746vw" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s02.png" id="19_fsun8"]
+[ext_resource type="Texture2D" uid="uid://cuo3iilbavv1e" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s03.png" id="20_xxgx0"]
+[ext_resource type="Texture2D" uid="uid://bmen7i14itgul" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s04.png" id="21_1olr6"]
+[ext_resource type="Texture2D" uid="uid://bkj0k2maitqhe" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s05.png" id="22_48sgq"]
+[ext_resource type="Texture2D" uid="uid://ijv7a4qgyxbj" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s06.png" id="23_2rm33"]
+[ext_resource type="Texture2D" uid="uid://cois3bkvo6ro" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s07.png" id="24_h5eec"]
+[ext_resource type="Texture2D" uid="uid://clmrr51jsqgt3" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s08.png" id="25_ffxc2"]
+[ext_resource type="Texture2D" uid="uid://dnng5bwvovy56" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s09.png" id="26_eecjc"]
+[ext_resource type="Texture2D" uid="uid://cvnxkgcblb0nc" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s10.png" id="27_wju54"]
+[ext_resource type="Texture2D" uid="uid://d25y3qdaaykwh" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s11.png" id="28_xg6xc"]
+[ext_resource type="Texture2D" uid="uid://beucbhqecx4yh" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s11b.png" id="29_1vew6"]
+[ext_resource type="Texture2D" uid="uid://bpkfhorrrt7fa" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s12.png" id="30_165gg"]
+[ext_resource type="Texture2D" uid="uid://cvu4wlvnuwsp" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s13.png" id="31_53w8x"]
+[ext_resource type="Texture2D" uid="uid://bmynwgnoadjdd" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s14.png" id="32_emrce"]
+[ext_resource type="Texture2D" uid="uid://lb3gy338irua" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/atk_s15.png" id="33_d6lb3"]
+[ext_resource type="Texture2D" uid="uid://bfikg144mwrfe" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/dodge_l1.png" id="34_5kt0y"]
+[ext_resource type="Texture2D" uid="uid://enwab46tflkp" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/dodge_l2.png" id="35_8oa4a"]
+[ext_resource type="Texture2D" uid="uid://5l4xmpuibpkt" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/dodge_s1.png" id="36_vhgya"]
+[ext_resource type="Texture2D" uid="uid://b7di1jpm8ojpi" path="res://02_scene_FIREEMBLEM/graphics_2d/cav/dodge_s2.png" id="38_s4mag"]
+
+[sub_resource type="Shader" id="Shader_s4mag"]
+code = "shader_type canvas_item;
+
+//From KoBeWi
+//Loads texture with 2 rows of pixels, replaces colors from the top row with that below it
+
+uniform sampler2D palette : filter_nearest, repeat_disable;
+uniform bool skip_first_row = true;
+uniform bool use_palette_alpha = false;
+uniform int palette_row = 0;
+//uniform float fps = 6; //for animated loop
+
+void fragment() {
+	vec4 original_color = texture(TEXTURE, UV);
+	ivec3 colori = ivec3(round(original_color.rgb * 255.0));
+
+	ivec2 color_count = textureSize(palette, 0);
+
+	float idx = -1.0;
+	for (int i = 0; i < color_count.x; i++) {
+		vec3 color2 = texture(palette, vec2(float(i) / float(color_count.x - 1), 0)).rgb;
+		ivec3 colori2 = ivec3(round(color2 * 255.0));
+
+		if (colori == colori2) {
+			idx = float(i);
+			break;
+		}
+	}
+
+	if (idx >= 0.0) {
+		vec2 uv;
+		uv.x = idx / float(color_count.x - 1);
+		//uv.y = (mod(TIME * fps, max(float(color_count.y - 1 - int(skip_first_row)), 1.0)) + float(skip_first_row)) / float(color_count.y - 1);
+		uv.y = float(palette_row) / float(color_count.y - 1);
+
+		vec4 palette_color = texture(palette, uv);
+		COLOR = vec4(palette_color.rgb, mix(original_color.a, palette_color.a, float(use_palette_alpha)));
+	} else {
+		COLOR = original_color;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0nnbw"]
+resource_local_to_scene = true
+shader = SubResource("Shader_s4mag")
+shader_parameter/palette = ExtResource("3_og2cu")
+shader_parameter/skip_first_row = false
+shader_parameter/use_palette_alpha = false
+shader_parameter/palette_row = 0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_le3q8"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("18_7hvb7")
+}, {
+"duration": 5.0,
+"texture": ExtResource("19_fsun8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_xxgx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_1olr6")
+}],
+"loop": 0,
+"name": &"atk_0_begin",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_1olr6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_48sgq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_2rm33")
+}, {
+"duration": 2.0,
+"texture": ExtResource("24_h5eec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_ffxc2")
+}, {
+"duration": 4.0,
+"texture": ExtResource("26_eecjc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_wju54")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_xg6xc")
+}, {
+"duration": 5.0,
+"texture": ExtResource("29_1vew6")
+}, {
+"duration": 3.0,
+"texture": ExtResource("30_165gg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_53w8x")
+}, {
+"duration": 4.0,
+"texture": ExtResource("32_emrce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_d6lb3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_7hvb7")
+}],
+"loop": 0,
+"name": &"atk_0_end",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("2_0nnbw")
+}, {
+"duration": 5.0,
+"texture": ExtResource("3_xk7dh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s4mag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_og2cu")
+}],
+"loop": 0,
+"name": &"atk_1_begin",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_n6a11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_lgcsj")
+}, {
+"duration": 2.0,
+"texture": ExtResource("8_hfvmk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_l424b")
+}, {
+"duration": 4.0,
+"texture": ExtResource("10_grd6h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wwsr4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_606kg")
+}, {
+"duration": 5.0,
+"texture": ExtResource("13_f0dmh")
+}, {
+"duration": 3.0,
+"texture": ExtResource("14_8was3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_y6m3k")
+}, {
+"duration": 4.0,
+"texture": ExtResource("16_pbxd5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_gu46e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0nnbw")
+}],
+"loop": 0,
+"name": &"atk_1_end",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_7hvb7")
+}],
+"loop": 1,
+"name": &"default_0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0nnbw")
+}],
+"loop": 1,
+"name": &"default_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("36_vhgya")
+}, {
+"duration": 20.0,
+"texture": ExtResource("38_s4mag")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_vhgya")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_7hvb7")
+}],
+"loop": 0,
+"name": &"dodge_0",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_5kt0y")
+}, {
+"duration": 20.0,
+"texture": ExtResource("35_8oa4a")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_5kt0y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0nnbw")
+}],
+"loop": 0,
+"name": &"dodge_1",
+"speed": 30.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_0nnbw"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3lwp1"]
+gradient = SubResource("Gradient_0nnbw")
+
+[sub_resource type="Shader" id="Shader_xk7dh"]
+code = "shader_type canvas_item;
+
+//From KoBeWi
+//Loads texture with 2 rows of pixels, replaces colors from the top row with that below it
+
+uniform sampler2D palette : filter_nearest, repeat_disable;
+uniform bool skip_first_row = true;
+uniform bool use_palette_alpha = false;
+uniform int palette_row = 0;
+//uniform float fps = 6; //for animated loop
+
+void fragment() {
+	vec4 original_color = texture(TEXTURE, UV);
+	ivec3 colori = ivec3(round(original_color.rgb * 255.0));
+
+	ivec2 color_count = textureSize(palette, 0);
+
+	float idx = -1.0;
+	for (int i = 0; i < color_count.x; i++) {
+		vec3 color2 = texture(palette, vec2(float(i) / float(color_count.x - 1), 0)).rgb;
+		ivec3 colori2 = ivec3(round(color2 * 255.0));
+
+		if (colori == colori2) {
+			idx = float(i);
+			break;
+		}
+	}
+
+	if (idx >= 0.0) {
+		vec2 uv;
+		uv.x = idx / float(color_count.x - 1);
+		//uv.y = (mod(TIME * fps, max(float(color_count.y - 1 - int(skip_first_row)), 1.0)) + float(skip_first_row)) / float(color_count.y - 1);
+		uv.y = float(palette_row) / float(color_count.y - 1);
+
+		vec4 palette_color = texture(palette, uv);
+		COLOR = vec4(palette_color.rgb, mix(original_color.a, palette_color.a, float(use_palette_alpha)));
+	} else {
+		COLOR = original_color;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xk7dh"]
+resource_local_to_scene = true
+shader = SubResource("Shader_xk7dh")
+shader_parameter/palette = ExtResource("3_og2cu")
+shader_parameter/skip_first_row = false
+shader_parameter/use_palette_alpha = false
+shader_parameter/palette_row = 0
+
+[node name="BattleCav" type="Node2D" unique_id=1159216582]
+script = ExtResource("2_aw23r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1245476796]
+material = SubResource("ShaderMaterial_0nnbw")
+sprite_frames = SubResource("SpriteFrames_le3q8")
+animation = &"dodge_0"
+
+[node name="mask" type="Sprite2D" parent="." unique_id=2056631418]
+clip_children = 1
+z_index = 2
+position = Vector2(48, -4.000001)
+scale = Vector2(0.125, 55.999996)
+texture = SubResource("GradientTexture1D_3lwp1")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="mask" unique_id=730276005]
+material = SubResource("ShaderMaterial_xk7dh")
+position = Vector2(-384, 0.07142859)
+scale = Vector2(8, 0.017857144)
+sprite_frames = SubResource("SpriteFrames_le3q8")
+animation = &"default_1"
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

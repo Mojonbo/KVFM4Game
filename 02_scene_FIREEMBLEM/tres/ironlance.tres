@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Itemtres" format=3 uid="uid://cd8trvy6dxn37"]
+
+[ext_resource type="Script" uid="uid://cjv4f7nebacg5" path="res://02_scene_FIREEMBLEM/tres/itemtres.gd" id="1_4260s"]
+
+[resource]
+script = ExtResource("1_4260s")
+wepname = "Iron lance"
+icon_rect = Rect2(239, 18, 16, 16)
+mt = 11
+hit = 75
+crit = 2
+weptype = 1
+metadata/_custom_type_script = "uid://cjv4f7nebacg5"

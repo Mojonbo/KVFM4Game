@@ -1,0 +1,157 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cb658162y4pi0"]
+
+[ext_resource type="Texture2D" uid="uid://dgwkv4ephhg2o" path="res://02_scene_FIREEMBLEM/graphics_2d/peg_knight.png" id="1_a4m3m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vutbg"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(132, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_degt3"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(132, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78w15"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(132, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhg12"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(0, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ooai"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(0, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ns6h"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(0, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ehu4"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(66, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owcaw"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(66, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwxpe"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(66, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c46na"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(66, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8c2e"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(33, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkiy7"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(33, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wij6q"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(33, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cev17"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(33, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfmru"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(99, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn5w0"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(99, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaexr"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(99, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31wby"]
+atlas = ExtResource("1_a4m3m")
+region = Rect2(99, 99, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vutbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_degt3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78w15")
+}],
+"loop": 2,
+"name": &"highlight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhg12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ooai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ns6h")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ehu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owcaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwxpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c46na")
+}],
+"loop": 1,
+"name": &"move_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8c2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkiy7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wij6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cev17")
+}],
+"loop": 1,
+"name": &"move_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfmru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn5w0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qaexr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31wby")
+}],
+"loop": 1,
+"name": &"move_up",
+"speed": 5.0
+}]

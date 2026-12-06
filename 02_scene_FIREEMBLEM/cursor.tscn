@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dv71rgrd2xctf"]
+
+[ext_resource type="Texture2D" uid="uid://b4c5c83prye2t" path="res://02_scene_FIREEMBLEM/graphics_2d/cursor.png" id="1_2m427"]
+[ext_resource type="Script" uid="uid://c0o8meikaucsh" path="res://02_scene_FIREEMBLEM/cursor.gd" id="1_hullt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hullt"]
+atlas = ExtResource("1_2m427")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvgvg"]
+atlas = ExtResource("1_2m427")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rbjw"]
+atlas = ExtResource("1_2m427")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2aqe"]
+atlas = ExtResource("1_2m427")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dv6mn"]
+atlas = ExtResource("1_2m427")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhsh5"]
+atlas = ExtResource("1_2m427")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmm76"]
+atlas = ExtResource("1_2m427")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3lwp1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hullt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvgvg")
+}, {
+"duration": 20.0,
+"texture": SubResource("AtlasTexture_4rbjw")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2aqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dv6mn")
+}, {
+"duration": 20.0,
+"texture": SubResource("AtlasTexture_mhsh5")
+}],
+"loop": 2,
+"name": &"target_select",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmm76")
+}],
+"loop": 1,
+"name": &"unit_select",
+"speed": 5.0
+}]
+
+[node name="cursor" type="Node2D" unique_id=1052141000]
+script = ExtResource("1_hullt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=587859196]
+sprite_frames = SubResource("SpriteFrames_3lwp1")
+animation = &"idle"
+frame_progress = 0.21549997

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c6uhtmx31qdvf"]
+
+[ext_resource type="PackedScene" uid="uid://dhonqfrbueas6" path="res://02_scene_FIREEMBLEM/unit_path.tscn" id="1_7y3dj"]
+[ext_resource type="PackedScene" uid="uid://dv71rgrd2xctf" path="res://02_scene_FIREEMBLEM/cursor.tscn" id="2_3ycqu"]
+[ext_resource type="Script" uid="uid://btja3vq6bjvqw" path="res://02_scene_FIREEMBLEM/GameBoard.gd" id="3_3ycqu"]
+[ext_resource type="PackedScene" uid="uid://d2ojt0o2rs8ym" path="res://02_scene_FIREEMBLEM/tile_highlights.tscn" id="3_b02dh"]
+[ext_resource type="PackedScene" uid="uid://bnu7m6ttvvgdd" path="res://02_scene_FIREEMBLEM/unit_map.tscn" id="3_e4owu"]
+[ext_resource type="Texture2D" uid="uid://be1sbkxqo7qwk" path="res://02_scene_FIREEMBLEM/graphics_2d/prologue.png" id="6_b02dh"]
+
+[node name="ChapterMap" type="Node2D" unique_id=175898531]
+
+[node name="Cursor" parent="." unique_id=1052141000 instance=ExtResource("2_3ycqu")]
+z_index = 5
+
+[node name="GameBoard" type="Node2D" parent="." unique_id=774635542]
+z_index = 1
+script = ExtResource("3_3ycqu")
+
+[node name="tile_highlights" parent="GameBoard" unique_id=784477985 instance=ExtResource("3_b02dh")]
+
+[node name="UnitPath" parent="GameBoard" unique_id=235026168 instance=ExtResource("1_7y3dj")]
+
+[node name="unit_map" parent="GameBoard" unique_id=1824276446 instance=ExtResource("3_e4owu")]
+position = Vector2(93, 108)
+
+[node name="unit_map2" parent="GameBoard" unique_id=1603203084 instance=ExtResource("3_e4owu")]
+position = Vector2(174, 62)
+
+[node name="unit_map3" parent="GameBoard" unique_id=1891154851 instance=ExtResource("3_e4owu")]
+position = Vector2(80, 60)
+ally = false
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=326008641]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("6_b02dh")

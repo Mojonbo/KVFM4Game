@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://thto4nfuek54"]
+
+[ext_resource type="Script" uid="uid://0a80qr06jwf0" path="res://main_scenes_scripts/game_mode.gd" id="1_r1h5c"]
+
+[node name="GameMode" type="CanvasLayer" unique_id=1617079959]
+layer = 3
+script = ExtResource("1_r1h5c")

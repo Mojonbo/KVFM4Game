@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://0sl3yexvxqjr"]
+
+[ext_resource type="FontFile" uid="uid://bwe5uomebib4s" path="res://02_scene_FIREEMBLEM/graphics_2d/fe_font1.png" id="1_uojai"]
+
+[node name="FElabel" type="Label" unique_id=135790948]
+custom_minimum_size = Vector2(0, 16)
+offset_right = 26.0
+offset_bottom = 13.0
+theme_override_fonts/font = ExtResource("1_uojai")
+text = "Attack"
+vertical_alignment = 1

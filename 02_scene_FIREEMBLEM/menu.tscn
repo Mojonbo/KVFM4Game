@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://kjoipcdlbmh2"]
+
+[ext_resource type="Texture2D" uid="uid://b724xnr4juiu0" path="res://02_scene_FIREEMBLEM/graphics_2d/menu.png" id="1_q0uy3"]
+[ext_resource type="Script" uid="uid://ctrqmdns8k1ln" path="res://02_scene_FIREEMBLEM/menu.gd" id="2_36krm"]
+[ext_resource type="Texture2D" uid="uid://cyfjlce4r3msw" path="res://02_scene_FIREEMBLEM/graphics_2d/highlight.png" id="2_bnkgm"]
+[ext_resource type="Texture2D" uid="uid://ckee2hdlabru7" path="res://02_scene_FIREEMBLEM/graphics_2d/cursor_hand.png" id="5_36krm"]
+
+[sub_resource type="Animation" id="Animation_bnkgm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cursor:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_36krm"]
+resource_name = "cursor"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cursor:offset")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-8, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oypp3"]
+_data = {
+&"RESET": SubResource("Animation_bnkgm"),
+&"cursor": SubResource("Animation_36krm")
+}
+
+[node name="Menu" type="PanelContainer" unique_id=919289662]
+z_index = 1
+custom_minimum_size = Vector2(56, 0)
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 72.0
+offset_bottom = 62.0
+script = ExtResource("2_36krm")
+
+[node name="Panel" type="NinePatchRect" parent="." unique_id=276724026]
+layout_mode = 2
+texture = ExtResource("1_q0uy3")
+patch_margin_left = 16
+patch_margin_top = 9
+patch_margin_right = 16
+patch_margin_bottom = 9
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Highlight" type="TextureRect" parent="." unique_id=1467862418]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_bnkgm")
+stretch_mode = 1
+
+[node name="cursor" type="Sprite2D" parent="." unique_id=1076012985]
+position = Vector2(-4, 12)
+texture = ExtResource("5_36krm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=705928839]
+libraries/ = SubResource("AnimationLibrary_oypp3")
+autoplay = &"cursor"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1531038410]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=510691644]
+layout_mode = 2
+theme_override_constants/separation = 0

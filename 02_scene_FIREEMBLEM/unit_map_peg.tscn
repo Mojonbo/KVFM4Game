@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://bnu7m6ttvvgdd"]
+
+[ext_resource type="Texture2D" uid="uid://dgwkv4ephhg2o" path="res://02_scene_FIREEMBLEM/graphics_2d/peg_knight.png" id="1_6lbup"]
+[ext_resource type="Script" uid="uid://d00vq6cqcb41j" path="res://02_scene_FIREEMBLEM/unit_map.gd" id="1_78w15"]
+[ext_resource type="Texture2D" uid="uid://bthx464sm1nle" path="res://02_scene_FIREEMBLEM/graphics_2d/palettes.png" id="2_degt3"]
+
+[sub_resource type="Shader" id="Shader_kcg8n"]
+code = "shader_type canvas_item;
+
+//From KoBeWi
+//Loads texture with 2 rows of pixels, replaces colors from the top row with that below it
+
+uniform sampler2D palette : filter_nearest, repeat_disable;
+uniform bool skip_first_row = true;
+uniform bool use_palette_alpha = false;
+uniform int palette_row = 0;
+//uniform float fps = 6; //for animated loop
+
+void fragment() {
+	vec4 original_color = texture(TEXTURE, UV);
+	ivec3 colori = ivec3(round(original_color.rgb * 255.0));
+
+	ivec2 color_count = textureSize(palette, 0);
+
+	float idx = -1.0;
+	for (int i = 0; i < color_count.x; i++) {
+		vec3 color2 = texture(palette, vec2(float(i) / float(color_count.x - 1), 0)).rgb;
+		ivec3 colori2 = ivec3(round(color2 * 255.0));
+
+		if (colori == colori2) {
+			idx = float(i);
+			break;
+		}
+	}
+
+	if (idx >= 0.0) {
+		vec2 uv;
+		uv.x = idx / float(color_count.x - 1);
+		//uv.y = (mod(TIME * fps, max(float(color_count.y - 1 - int(skip_first_row)), 1.0)) + float(skip_first_row)) / float(color_count.y - 1);
+		uv.y = float(palette_row) / float(color_count.y - 1);
+
+		vec4 palette_color = texture(palette, uv);
+		COLOR = vec4(palette_color.rgb, mix(original_color.a, palette_color.a, float(use_palette_alpha)));
+	} else {
+		COLOR = original_color;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6lbup"]
+resource_local_to_scene = true
+shader = SubResource("Shader_kcg8n")
+shader_parameter/palette = ExtResource("2_degt3")
+shader_parameter/skip_first_row = true
+shader_parameter/use_palette_alpha = false
+shader_parameter/palette_row = 0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vutbg"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(132, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_degt3"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(132, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78w15"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(132, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhg12"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(0, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ooai"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(0, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ns6h"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(0, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ehu4"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(66, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owcaw"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(66, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwxpe"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(66, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c46na"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(66, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8c2e"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(33, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkiy7"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(33, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wij6q"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(33, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cev17"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(33, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfmru"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(99, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn5w0"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(99, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaexr"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(99, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31wby"]
+atlas = ExtResource("1_6lbup")
+region = Rect2(99, 99, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3lwp1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vutbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_degt3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78w15")
+}],
+"loop": 2,
+"name": &"highlight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhg12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ooai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ns6h")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ehu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owcaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwxpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c46na")
+}],
+"loop": 1,
+"name": &"move_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8c2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkiy7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wij6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cev17")
+}],
+"loop": 1,
+"name": &"move_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfmru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn5w0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qaexr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31wby")
+}],
+"loop": 1,
+"name": &"move_up",
+"speed": 5.0
+}]
+
+[node name="unit_map" type="Path2D" unique_id=1824276446]
+script = ExtResource("1_78w15")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=1375736015]
+rotates = false
+cubic_interp = false
+loop = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PathFollow2D" unique_id=1727687186]
+material = SubResource("ShaderMaterial_6lbup")
+sprite_frames = SubResource("SpriteFrames_3lwp1")
+animation = &"move_up"
+frame_progress = 0.055227425
+offset = Vector2(0, -8)

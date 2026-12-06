@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="grid" format=3 uid="uid://dxn0ulhml07ua"]
+
+[ext_resource type="Script" uid="uid://dhg1ay35lee8i" path="res://02_scene_FIREEMBLEM/tres/grid.gd" id="1_opbss"]
+
+[resource]
+script = ExtResource("1_opbss")
+metadata/_custom_type_script = "uid://dhg1ay35lee8i"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Itemtres" format=3 uid="uid://bp26ap5rpr771"]
+
+[ext_resource type="Script" uid="uid://cjv4f7nebacg5" path="res://02_scene_FIREEMBLEM/tres/itemtres.gd" id="1_c31c7"]
+
+[resource]
+script = ExtResource("1_c31c7")
+wepname = "Iron sword"
+icon_rect = Rect2(1, 1, 16, 16)
+mt = 5
+hit = 80
+crit = 4
+metadata/_custom_type_script = "uid://cjv4f7nebacg5"

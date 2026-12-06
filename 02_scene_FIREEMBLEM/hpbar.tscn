@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bva4x7w3l3iv"]
+
+[ext_resource type="Texture2D" uid="uid://53iarodvdj55" path="res://02_scene_FIREEMBLEM/graphics_2d/hp_empty.png" id="1_ddwy1"]
+[ext_resource type="Texture2D" uid="uid://b73o6fwvfa1rb" path="res://02_scene_FIREEMBLEM/graphics_2d/hp_hull.png" id="2_tne27"]
+[ext_resource type="Script" uid="uid://5cluu7n32xwu" path="res://02_scene_FIREEMBLEM/hp_bar.gd" id="3_tne27"]
+[ext_resource type="FontFile" uid="uid://bjua48g071s73" path="res://02_scene_FIREEMBLEM/graphics_2d/fe_numbers.png" id="4_0th67"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lwp1"]
+atlas = ExtResource("1_ddwy1")
+region = Rect2(0, 0, 31, 6)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_le3q8"]
+atlas = ExtResource("2_tne27")
+region = Rect2(0, 0, 30, 0)
+filter_clip = true
+
+[node name="hpbar" type="TextureProgressBar" unique_id=1563488651]
+top_level = true
+texture_repeat = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1249.0
+offset_bottom = -714.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 30.0
+value = 25.0
+stretch_margin_left = 3
+stretch_margin_top = 5
+texture_under = SubResource("AtlasTexture_3lwp1")
+texture_progress = SubResource("AtlasTexture_le3q8")
+script = ExtResource("3_tne27")
+
+[node name="HPleft" type="Label" parent="." unique_id=1100884144]
+z_index = 1
+layout_mode = 0
+offset_left = -20.0
+offset_top = -1.0
+offset_right = -4.0
+offset_bottom = 7.0
+pivot_offset = Vector2(0, 4)
+theme_override_fonts/font = ExtResource("4_0th67")
+theme_override_font_sizes/font_size = 8
+text = "12"
+horizontal_alignment = 2

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dfudw6tcenonp"]
+
+[ext_resource type="Script" uid="uid://dexfxeh1f7oyf" path="res://02_scene_FIREEMBLEM/itemrow.gd" id="1_63g4c"]
+[ext_resource type="FontFile" uid="uid://bwe5uomebib4s" path="res://02_scene_FIREEMBLEM/graphics_2d/fe_font1.png" id="2_63g4c"]
+[ext_resource type="Resource" uid="uid://cd8trvy6dxn37" path="res://02_scene_FIREEMBLEM/tres/ironlance.tres" id="2_dcdhr"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_63g4c"]
+load_path = "res://.godot/imported/items.png-ce48c6159f43479498743fb1038e4b4c.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lwp1"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_63g4c")
+region = Rect2(205, 205, 16, 16)
+
+[node name="itemrow" type="HBoxContainer" unique_id=1501617463]
+custom_minimum_size = Vector2(96, 16)
+offset_right = 96.0
+offset_bottom = 16.0
+theme_override_constants/separation = 0
+script = ExtResource("1_63g4c")
+item_to_use = ExtResource("2_dcdhr")
+
+[node name="icon" type="TextureRect" parent="." unique_id=474550325]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_3lwp1")
+stretch_mode = 2
+
+[node name="name" type="Label" parent="." unique_id=1239852928]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_63g4c")
+text = "Brave lance"
+vertical_alignment = 2
+
+[node name="uses" type="Label" parent="." unique_id=1682081115]
+modulate = Color(0.6745098, 0.8980392, 1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_63g4c")
+text = "--"
+horizontal_alignment = 2
+vertical_alignment = 2

@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://dhonqfrbueas6"]
+
+[ext_resource type="Texture2D" uid="uid://b1wgbxxp1so6n" path="res://02_scene_FIREEMBLEM/graphics_2d/arrows.png" id="1_v3jx8"]
+[ext_resource type="Script" uid="uid://d24vwi2sqc5om" path="res://02_scene_FIREEMBLEM/UnitPath.gd" id="2_0vox4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v3jx8"]
+texture = ExtResource("1_v3jx8")
+separation = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+0:0/0/terrains_peering_bit/right_side = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0/terrains_peering_bit/top_side = 0
+3:0/0 = 0
+3:0/0/terrain_set = 0
+3:0/0/terrain = 0
+3:0/0/terrains_peering_bit/right_side = 0
+3:0/0/terrains_peering_bit/left_side = 0
+4:0/0 = 0
+4:0/0/terrain_set = 0
+4:0/0/terrain = 0
+4:0/0/terrains_peering_bit/right_side = 0
+4:0/0/terrains_peering_bit/bottom_side = 0
+5:0/0 = 0
+5:0/0/terrain_set = 0
+5:0/0/terrain = 0
+5:0/0/terrains_peering_bit/bottom_side = 0
+5:0/0/terrains_peering_bit/left_side = 0
+6:0/next_alternative_id = 3
+6:0/0 = 0
+6:0/0/terrain_set = 0
+6:0/0/terrain = 1
+6:0/0/terrains_peering_bit/left_side = 1
+7:0/next_alternative_id = 2
+7:0/0 = 0
+7:0/0/terrain_set = 0
+7:0/0/terrain = 1
+7:0/0/terrains_peering_bit/top_side = 1
+0:1/next_alternative_id = 3
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/terrains_peering_bit/top_side = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/left_side = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/terrains_peering_bit/right_side = 0
+2:1/0/terrains_peering_bit/left_side = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/terrains_peering_bit/bottom_side = 0
+3:1/0/terrains_peering_bit/top_side = 0
+4:1/0 = 0
+4:1/0/terrain_set = 0
+4:1/0/terrain = 0
+4:1/0/terrains_peering_bit/right_side = 0
+4:1/0/terrains_peering_bit/top_side = 0
+5:1/0 = 0
+5:1/0/terrain_set = 0
+5:1/0/terrain = 0
+5:1/0/terrains_peering_bit/left_side = 0
+5:1/0/terrains_peering_bit/top_side = 0
+6:1/next_alternative_id = 2
+6:1/0 = 0
+6:1/0/terrain_set = 0
+6:1/0/terrain = 1
+6:1/0/terrains_peering_bit/bottom_side = 1
+7:1/next_alternative_id = 2
+7:1/0 = 0
+7:1/0/terrain_set = 0
+7:1/0/terrain = 1
+7:1/0/terrains_peering_bit/right_side = 1
+
+[sub_resource type="TileSet" id="TileSet_v3jx8"]
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Path_Start"
+terrain_set_0/terrain_0/color = Color(0.13333334, 0.18039216, 0.7882353, 1)
+terrain_set_0/terrain_1/name = "Arrow"
+terrain_set_0/terrain_1/color = Color(0.13725491, 0.07058824, 0.2509804, 1)
+sources/0 = SubResource("TileSetAtlasSource_v3jx8")
+
+[node name="UnitPath" type="TileMapLayer" unique_id=235026168]
+tile_set = SubResource("TileSet_v3jx8")
+script = ExtResource("2_0vox4")
