@@ -53,3 +53,6 @@ The only requirement is that the Score/Lives/AnimationPlayer nodes are untouched
 - [Godot Dialogue Manager add-on](https://github.com/nathanhoad/godot_dialogue_manager)
 - [Godot git documentation here](https://github.com/godotengine/godot-git-plugin/wiki/Git-plugin-v3)
 - [Accessing Godot projects with GitDesktop video tutorial. Bit of a tough listen though](https://youtu.be/5H4A74FIEtg)
+
+### Version Control
+If you are reading this on the working branch, it is working!
