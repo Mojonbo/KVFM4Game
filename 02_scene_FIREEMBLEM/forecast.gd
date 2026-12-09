@@ -9,7 +9,6 @@ var triangle : int
 @export var enemy_wep : Itemtres
 
 signal begin_battle ( advantage : int )
-signal exit
 
 func _update_enemy( new_target : unit_map ) -> void:
 	## Placeholder

@@ -56,7 +56,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				wait.emit()
 				self.queue_free()
 		else:
-			print($MarginContainer/VBoxContainer.get_child(current_index).item_to_use)
 			attack_item.emit( $MarginContainer/VBoxContainer.get_child(current_index).item_to_use )
 			self.queue_free()
 	elif event.is_action_pressed("button_back"):

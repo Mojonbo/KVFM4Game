@@ -71,3 +71,5 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	if attacking:
 		attacking = false
 		attack_land.emit()
+	else:
+		finished_attacking.emit()

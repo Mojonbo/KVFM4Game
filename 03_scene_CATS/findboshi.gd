@@ -3,9 +3,7 @@ extends Microgame
 @export var cat_tres: Array[ Boshi ]
 var tres_to_use : Boshi
 
-func initialize( difficulty_to_use : int, time_multi : float ) -> void:
-	difficulty = difficulty_to_use
-	time_allowed *= time_multi
+func _ready() -> void:
 	mg_timer = timer_scene.instantiate()
 	mg_timer.initial_time = time_allowed
 	mg_timer.outoftime.connect(end_game, CONNECT_ONE_SHOT)
@@ -43,7 +41,7 @@ func _process(_delta: float) -> void:
 				if new_pos.x <= 1200 and new_pos.y <= 630:
 					$Sprite2D.position = new_pos
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if current_state != STATE.CONTROL:
 		return
 	else:

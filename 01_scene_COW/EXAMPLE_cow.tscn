@@ -1,8 +1,21 @@
 [gd_scene format=3 uid="uid://couip4j4hcj0m"]
 
-[ext_resource type="Texture2D" uid="uid://ctv45yvspm0af" path="res://01_scene/01_graphics_2d/bg.png" id="1_fua8q"]
-[ext_resource type="Script" uid="uid://b1rocvj8stiw8" path="res://01_scene/EXAMPLE_cow.gd" id="1_kxj6f"]
-[ext_resource type="PackedScene" uid="uid://fhup07m14wfs" path="res://01_scene/01_graphics_3d/bigcow.fbx" id="2_jhe2g"]
+[ext_resource type="PackedScene" uid="uid://fhup07m14wfs" path="res://01_scene_COW/01_graphics_3d/bigcow.fbx" id="2_jhe2g"]
+[ext_resource type="Texture2D" uid="uid://chftehf8v5og6" path="res://01_scene_COW/01_graphics_2d/text.png" id="2_o8itr"]
+[ext_resource type="Texture2D" uid="uid://dpc1ykrrnskie" path="res://01_scene_COW/01_graphics_2d/b1.png" id="3_sgd8e"]
+[ext_resource type="Texture2D" uid="uid://4h8y8b0swfju" path="res://01_scene_COW/01_graphics_2d/b2.png" id="4_lrmwe"]
+
+[sub_resource type="GDScript" id="GDScript_y452v"]
+script/source = "extends Microgame
+
+\"\"\"
+This is an example of a microgame that takes no input, simply passes the time then automatically succeeds.
+It may also provide a working example of how 3D textures and models are imported.
+\"\"\"
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mpphh"]
+load_path = "res://.godot/imported/bg.png-9216d0600e96361310957a04d1a38e40.ctex"
 
 [sub_resource type="Animation" id="Animation_lhyb0"]
 length = 0.001
@@ -41,9 +54,22 @@ _data = {
 &"spin": SubResource("Animation_w3dqw")
 }
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_wg75c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_sgd8e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lrmwe")
+}],
+"loop": 1,
+"name": &"button_press",
+"speed": 5.0
+}]
+
 [node name="ExampleCow" type="CanvasLayer" unique_id=553063958]
-script = ExtResource("1_kxj6f")
-time_allowed = 4.0
+script = SubResource("GDScript_y452v")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=553033467]
 anchors_preset = 15
@@ -51,7 +77,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_fua8q")
+texture = SubResource("CompressedTexture2D_mpphh")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=2067696279]
 anchors_preset = 8
@@ -84,3 +110,21 @@ size = 6.0
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1059965832]
 libraries/ = SubResource("AnimationLibrary_lpkgo")
 autoplay = &"spin"
+
+[node name="example_text" type="TextureRect" parent="." unique_id=820882525]
+texture_filter = 3
+offset_left = 309.0
+offset_top = 546.0
+offset_right = 865.875
+offset_bottom = 637.0
+texture = ExtResource("2_o8itr")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="example_spriteanim2D" type="AnimatedSprite2D" parent="." unique_id=1915521968]
+texture_filter = 3
+position = Vector2(942, 555)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_wg75c")
+animation = &"button_press"
+autoplay = "button_press"

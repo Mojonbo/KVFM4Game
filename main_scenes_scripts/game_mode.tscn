@@ -5,3 +5,4 @@
 [node name="GameMode" type="CanvasLayer" unique_id=1617079959]
 layer = 3
 script = ExtResource("1_r1h5c")
+endless = true

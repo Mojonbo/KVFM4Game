@@ -1,15 +1,14 @@
 extends Microgame
 
+func receive_animation_signal( done_animating :  bool = true ) -> void:
+	## used when the battle has begun, waits until its done animating to exit microgame
+	rdy_to_exit = done_animating
+
 func receive_success_signal( triangle : int ) -> void:
 	if triangle == 1:
 		succeeded = true
 
 func _ready() -> void:
-	initialize(1,1.0)
-
-func initialize( difficulty_to_use : int, time_multi : float ) -> void:
-	difficulty = difficulty_to_use
-	time_allowed *= time_multi
 	mg_timer = timer_scene.instantiate()
 	mg_timer.initial_time = time_allowed
 	mg_timer.outoftime.connect(end_game, CONNECT_ONE_SHOT)
@@ -35,7 +34,7 @@ func _process(_delta: float) -> void:
 	## Microgame-specific process goes here
 	pass
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if current_state != STATE.CONTROL:
 		get_viewport().set_input_as_handled()
 		return

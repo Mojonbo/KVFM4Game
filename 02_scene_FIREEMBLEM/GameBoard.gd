@@ -168,16 +168,17 @@ func _make_combat_forecast( atk_item: Itemtres, defender : unit_map = PLACEHOLDE
 	forecast_menu.enemy_name = defender.unit_name
 	forecast_menu.enemy_HP = defender.HP
 	forecast_menu.enemy_wep = defender.inventory[0]
-	add_child(forecast_menu)
 	forecast_menu.begin_battle.connect(_make_battle_anim, CONNECT_ONE_SHOT)
-	forecast_menu.begin_battle.connect( $"../../..".receive_success_signal, CONNECT_ONE_SHOT )
-	#forecast_menu.exit.connect()
+	forecast_menu.begin_battle.connect( $"../../..".receive_success_signal, CONNECT_ONE_SHOT ) ## inputting the menu is where success is signaled
+	add_child(forecast_menu)
 
-func _make_battle_anim( triangle : int ) -> void:
+func _make_battle_anim( doesntmatter : int ) -> void:
 	var new_battle = battle_scene.instantiate()
 	new_battle.ally_info = _active_unit
 	new_battle.enemy_info = PLACEHOLDER_TARGET
 	add_child(new_battle)
+	$"../../..".rdy_to_exit = false
+	new_battle.finished.connect($"../../..".receive_animation_signal)
 	pass
 
 func _end_active_unit_turn() -> void:

@@ -1,5 +1,10 @@
 class_name Instructions extends RichTextLabel
 
+"""
+Game_mode instantiates this label with text drawn from MicrogameLoader resources
+It animates itself and then frees from memory independent of transition and microgame scenes.
+"""
+
 func _ready() -> void:
 	pass
 	#instruct("Hit Super Effectively!")

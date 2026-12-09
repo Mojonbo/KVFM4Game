@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpyvcfvbddcev"
-path="res://.godot/imported/fe_font.png-aa7130eb35a4bf2c0f8ca5a12bae9e19.ctex"
+uid="uid://ctv45yvspm0af"
+path="res://.godot/imported/bg.png-295e85c644570143680ea0f5c8ea148f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://02_scene_FIREEMBLEM/graphics_2d/fe_font.png"
-dest_files=["res://.godot/imported/fe_font.png-aa7130eb35a4bf2c0f8ca5a12bae9e19.ctex"]
+source_file="res://01_scene_COW/01_graphics_2d/bg.png"
+dest_files=["res://.godot/imported/bg.png-295e85c644570143680ea0f5c8ea148f.ctex"]
 
 [params]
 

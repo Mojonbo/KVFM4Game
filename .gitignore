@@ -6,6 +6,7 @@
 .import/
 export.cfg
 export_credentials.cfg
+.godot/uid_cache.bin
 
 # Imported translations (automatically generated from CSV files)
 *.translation

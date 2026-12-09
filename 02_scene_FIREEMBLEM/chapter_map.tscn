@@ -13,7 +13,6 @@
 
 [node name="ChapterMap" type="CanvasLayer" unique_id=825377487]
 script = ExtResource("1_nyoxx")
-time_allowed = 8.0
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=210710585]
 custom_minimum_size = Vector2(960, 640)

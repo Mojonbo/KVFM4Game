@@ -8,7 +8,7 @@ Emits a signal when it reaches zero, and loops animation until ready to explode.
 Explosion signal is sent by microgame.
 """
 
-@export var awaiting_anim : bool = false
+#@export var awaiting_anim : bool = false
 
 var initial_time : float = 4.0
 var initial_size : float ##  By default, 1 second = 2 ticks
@@ -29,8 +29,8 @@ func _process(delta: float) -> void:
 		shorten()
 		running_delta = 0
 
-func set_awaiting( await_bool : bool ) -> void:
-	awaiting_anim = await_bool
+#func set_awaiting( await_bool : bool ) -> void:
+	#awaiting_anim = await_bool
 
 func skip_to_end() -> void:
 	time_elapsed = initial_time
@@ -54,7 +54,7 @@ func shorten() -> void:
 			else:
 				$HBoxContainer.set_modulate(Color.YELLOW)
 	else:
-		if awaiting_anim: ## If game shouldn't close immediately, then it loops
+		if !get_parent().rdy_to_exit: #awaiting_anim: ## If game shouldn't close immediately, then it loops
 			var tween = get_tree().create_tween()
 			tween.tween_property($HBoxContainer, "scale:y", 1.1, 0.05)
 			tween.tween_property($HBoxContainer, "scale:y", 1.0, 0.05)

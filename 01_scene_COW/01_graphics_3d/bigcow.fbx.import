@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://fhup07m14wfs"
-path="res://.godot/imported/bigcow.fbx-4db8a8f48a80fbaea8069751c15e4b0f.scn"
+path="res://.godot/imported/bigcow.fbx-bee5515d38f63290f06d8f1ea17bd063.scn"
 
 [deps]
 
-source_file="res://01_scene/01_graphics_3d/bigcow.fbx"
-dest_files=["res://.godot/imported/bigcow.fbx-4db8a8f48a80fbaea8069751c15e4b0f.scn"]
+source_file="res://01_scene_COW/01_graphics_3d/bigcow.fbx"
+dest_files=["res://.godot/imported/bigcow.fbx-bee5515d38f63290f06d8f1ea17bd063.scn"]
 
 [params]
 
@@ -43,7 +43,7 @@ _subresources={
 "materials": {
 "COW05_F_COW05_F_": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://01_scene/01_graphics_3d/COW05_F_COW05_F_.tres",
+"use_external/fallback_path": "res://01_scene_COW/01_graphics_3d/COW05_F_COW05_F_.tres",
 "use_external/path": "uid://2vpnpn7q06n5"
 }
 },
