@@ -40,6 +40,8 @@ For every microgame, a new folder should be made to contain assets, scripts, and
 3. Duplicate the "microgame.gd" script under `main_scenes_scripts` into this folder. Replace the top line to "extends Microgame" and remove the parameters that the editor tells you already exist in the parent class. (Optionally, give this a new class name).
 4. Attach this script to your microgame scene. Now you can add nodes and modify the ready/input/process functions to let your game function.
 5. Make sure your script has some way to change the "succeeded" variable to true when win conditions are met.
+6. In the folder `main_scenes_scripts/microgame_tres_library`, create a new resource of type MicrogameLoader. Name it whatever you like.
+7. Double click your new resource and fill in the fields in the editor window. "Microgame Dir Path" and "Instruction Text" are most important. When "Unlocked" is checked, it will automatically be included in the game rotation. Category Tags filtering has not been added yet.
 
 If you would like to create a custom game transition scene, duplicate "game_transition.tscn" in `main_scenes_scripts`.
 Creating a new script that extends game_transition.gd is not necessary: attaching that script to your new scene should still function.
