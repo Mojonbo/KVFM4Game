@@ -58,3 +58,5 @@ The only requirement is that the Score/Lives/AnimationPlayer nodes are untouched
 If you are reading this on the working branch, it is working!
 
 Line added 12/12/2026 (Change #3)
+Line removed here
+Line added 12/12/2026
