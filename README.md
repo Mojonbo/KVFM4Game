@@ -12,6 +12,8 @@ This "game mode" scene coordinates alternating between a microgames and "game tr
 This project is meant to be set up so that contributors can create and add in their own microgames and transition scenes as desired.
 Below is a description of the project folder organization.
 
+This is a change to the README for a merging test (#1).
+
 ## Global asset folders
 ### main_scenes_scripts
 This is where the main architecture for the scenes required to run the game are located. Scripts for custom classes and template scenes are stored here.
@@ -53,3 +55,5 @@ The only requirement is that the Score/Lives/AnimationPlayer nodes are untouched
 - [Godot Dialogue Manager add-on](https://github.com/nathanhoad/godot_dialogue_manager)
 - [Godot git documentation here](https://github.com/godotengine/godot-git-plugin/wiki/Git-plugin-v3)
 - [Accessing Godot projects with GitDesktop video tutorial. Bit of a tough listen though](https://youtu.be/5H4A74FIEtg)
+
+This is a change to the README for a merging test (#2).
