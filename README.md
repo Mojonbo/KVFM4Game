@@ -55,6 +55,5 @@ The only requirement is that the Score/Lives/AnimationPlayer nodes are untouched
 - [Accessing Godot projects with GitDesktop video tutorial. Bit of a tough listen though](https://youtu.be/5H4A74FIEtg)
 
 ### Version Control
-If you are reading this on the working branch, it is working!
-
+Line removed here
 Line added 12/12/2026
