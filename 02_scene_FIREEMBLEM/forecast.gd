@@ -10,7 +10,7 @@ var triangle : int
 
 signal begin_battle ( advantage : int )
 
-func _update_enemy( new_target : unit_map ) -> void:
+func _update_enemy( _new_target : unit_map ) -> void:
 	## Placeholder
 	pass
 

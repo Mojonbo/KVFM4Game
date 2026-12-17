@@ -172,7 +172,7 @@ func _make_combat_forecast( atk_item: Itemtres, defender : unit_map = PLACEHOLDE
 	forecast_menu.begin_battle.connect( $"../../..".receive_success_signal, CONNECT_ONE_SHOT ) ## inputting the menu is where success is signaled
 	add_child(forecast_menu)
 
-func _make_battle_anim( doesntmatter : int ) -> void:
+func _make_battle_anim( _doesntmatter : int ) -> void:
 	var new_battle = battle_scene.instantiate()
 	new_battle.ally_info = _active_unit
 	new_battle.enemy_info = PLACEHOLDER_TARGET

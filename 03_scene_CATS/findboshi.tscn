@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://xlh0v7u54wte" path="res://03_scene_CATS/tres/1_2.tres" id="4_o00f1"]
 [ext_resource type="Resource" uid="uid://24emg2tj0dla" path="res://03_scene_CATS/tres/1_3.tres" id="5_eh08q"]
 [ext_resource type="Texture2D" uid="uid://c40415juaeplt" path="res://03_scene_CATS/graphics_2d/cursor.png" id="6_t2ich"]
+[ext_resource type="Texture2D" uid="uid://bol26iqgcgh16" path="res://03_scene_CATS/graphics_2d/gb_2.jpg" id="6_w1oem"]
 [ext_resource type="Texture2D" uid="uid://beyg2dcsondqi" path="res://03_scene_CATS/graphics_2d/circ1.png" id="8_w1oem"]
 [ext_resource type="Texture2D" uid="uid://bglkski21gj8k" path="res://03_scene_CATS/graphics_2d/circ2.png" id="9_wr0jp"]
 [ext_resource type="Texture2D" uid="uid://b50am4q8a5a80" path="res://03_scene_CATS/graphics_2d/circ3.png" id="10_pxe0f"]
@@ -56,13 +57,23 @@ script = ExtResource("1_6ch1o")
 cat_tres = Array[ExtResource("2_yngby")]([ExtResource("3_t2ich"), ExtResource("4_o00f1"), ExtResource("5_eh08q")])
 time_allowed = 4.0
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=2013809208]
-custom_maximum_size = Vector2(1280, 720)
+[node name="BG" type="ColorRect" parent="." unique_id=1605538121]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2013809208]
+custom_maximum_size = Vector2(1920, 1080)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_w1oem")
+expand_mode = 5
 stretch_mode = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=384143473]
