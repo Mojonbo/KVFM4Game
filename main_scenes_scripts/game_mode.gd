@@ -20,7 +20,7 @@ var current_transition : GameTransition
 var current_mg : Microgame
 var next_mg : Microgame
 var lives : int = 4
-var score : int = 20
+var score : int = 0
 
 func _ready() -> void:
 	## Reads the directory "microgame_tres_library" and constructs an array of all microgames available.

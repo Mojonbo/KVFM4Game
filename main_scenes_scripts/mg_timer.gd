@@ -19,7 +19,7 @@ var signal_emitted : bool = false
 signal outoftime
 
 func _ready() -> void:
-	initial_size = 124 * (initial_time/4.0) ## Default 4 second games = default length
+	initial_size = 248 * (initial_time/4.0) ## Default 4 second games = default length
 	$HBoxContainer/boof.custom_minimum_size.x = initial_size
 
 func _process(delta: float) -> void:
@@ -39,7 +39,7 @@ func skip_to_end() -> void:
 
 func shorten() -> void:
 	if initial_time > time_elapsed:
-		$HBoxContainer/boof.custom_minimum_size.x -= int( 124.0 / 7.0 ) ## E.g. default fuse goes to zero in 8 ticks
+		$HBoxContainer/boof.custom_minimum_size.x -= int( 248.0 / 7.0 ) ## E.g. default fuse goes to zero in 8 ticks
 		$smoke.position.x = $HBoxContainer.position.x + $HBoxContainer.size.x
 		$AnimationPlayer.play("smoke")
 		if (initial_time-time_elapsed) <= 1.5: ## Three ticks left

@@ -359,13 +359,17 @@ _data = {
 }
 
 [node name="CenterContainer" type="CenterContainer" unique_id=289890488]
-custom_minimum_size = Vector2(92, 92)
+custom_minimum_size = Vector2(300, 300)
+offset_right = 92.0
+offset_bottom = 92.0
+size_flags_vertical = 3
 script = ExtResource("1_52v8d")
 
 [node name="Control" type="Control" parent="." unique_id=228731616]
 layout_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=2060145493]
+scale = Vector2(3, 3)
 texture = ExtResource("1_tyr7k")
 
 [node name="splode" type="AnimatedSprite2D" parent="Control" unique_id=1413659177]
