@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_td5hu")
 image_path = "res://03_scene_CATS/graphics_2d/gb_1.jpg"
-target_rect = Rect2(700, 200, 240, 390)
+target_rect = Rect2(956, 335, 600, 370)
 metadata/_custom_type_script = "uid://dtbr601sp7qcq"

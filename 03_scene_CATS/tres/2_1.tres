@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Boshi" format=3 uid="uid://byxnien8dq6vp"]
+
+[ext_resource type="Script" uid="uid://dtbr601sp7qcq" path="res://03_scene_CATS/tres/cats_tres.gd" id="1_ld2uf"]
+
+[resource]
+script = ExtResource("1_ld2uf")
+image_path = "res://03_scene_CATS/graphics_2d/gb_6.jpg"
+metadata/_custom_type_script = "uid://dtbr601sp7qcq"

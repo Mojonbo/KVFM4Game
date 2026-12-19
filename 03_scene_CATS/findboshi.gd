@@ -1,7 +1,9 @@
 extends Microgame
 
 @export var cat_tres: Array[ Boshi ]
+@export var shell_scene : PackedScene = preload("res://03_scene_CATS/shell.tscn")
 var tres_to_use : Boshi
+var destination_rect : Rect2
 
 func _ready() -> void:
 	mg_timer = timer_scene.instantiate()
@@ -11,21 +13,27 @@ func _ready() -> void:
 	
 	## Microgame-specific setting of nodes based on difficulty parameter goes here
 	tres_to_use = cat_tres[ randi_range(0,len(cat_tres)-1) ]
-	$TextureRect.texture = load( tres_to_use.image_path )
-	
 	change_state( STATE.DISABLED )
-	await get_tree().create_timer(0.3).timeout # Wait an arbitrary moment before enabling control
-	change_state( STATE.CONTROL )
+	if !tres_to_use.cups:
+		$TextureRect.texture = load( tres_to_use.image_path )
+		await get_tree().create_timer(0.3).timeout # Wait an arbitrary moment before enabling control
+		change_state( STATE.CONTROL )
+		destination_rect = tres_to_use.target_rect
+	else:
+		var new_shell = shell_scene.instantiate()
+		new_shell.input_enable.connect(change_state, CONNECT_ONE_SHOT)
+		mg_timer.outoftime.connect(new_shell.play_reveal, CONNECT_ONE_SHOT)
+		add_child(new_shell)
 
 func end_game() -> void:
 	## Used for propagating signal from timer
-	if tres_to_use.target_rect.has_point($Sprite2D.position):
+	if destination_rect.has_point($Sprite2D.position):
 		succeeded = true
 	else:
 		$x.position = $Sprite2D.position
 		$x.visible = true
 		$x.play("default")
-	$circle.position = tres_to_use.target_rect.position + tres_to_use.target_rect.size/2
+	$circle.position = destination_rect.position + destination_rect.size/2
 	$circle.visible = true
 	$circle.play("default")
 	await get_tree().create_timer(0.5).timeout
@@ -36,9 +44,9 @@ func _process(_delta: float) -> void:
 		return
 	for d in Directions.input_to_vector.keys():
 		if Input.is_action_pressed(d):
-			var new_pos = $Sprite2D.position + (Directions.input_to_vector[d] * 5)
+			var new_pos = $Sprite2D.position + (Directions.input_to_vector[d] * 10)
 			if new_pos.x >= 0 and new_pos.y >= 0:
-				if new_pos.x <= 1200 and new_pos.y <= 630:
+				if new_pos.x <= get_viewport().size.x and new_pos.y <= get_viewport().size.y:
 					$Sprite2D.position = new_pos
 
 func _input(_event: InputEvent) -> void:

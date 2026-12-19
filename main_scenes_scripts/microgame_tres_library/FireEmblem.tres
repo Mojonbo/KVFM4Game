@@ -8,4 +8,5 @@ microgame_name = "Weapon Triangle"
 category_tags = Array[int]([0])
 microgame_dir_path = "res://02_scene_FIREEMBLEM/chapter_map.tscn"
 instruction_text = "Use Weapon Triangle!"
+unlocked = false
 metadata/_custom_type_script = "uid://cslv1ja220t0a"
