@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://83kcns5swt4e"
-path="res://.godot/imported/gb_6.jpg-fde8b8d901b5c9ffed46b3e527b9802c.ctex"
+uid="uid://bo5msb5bv6wv5"
+path="res://.godot/imported/pegknight.png-ee7a4352408b384613875bb561c9ef3b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://03_scene_CATS/graphics_2d/gb_6.jpg"
-dest_files=["res://.godot/imported/gb_6.jpg-fde8b8d901b5c9ffed46b3e527b9802c.ctex"]
+source_file="res://02_scene_FIREEMBLEM/graphics_2d/pegknight.png"
+dest_files=["res://.godot/imported/pegknight.png-ee7a4352408b384613875bb561c9ef3b.ctex"]
 
 [params]
 

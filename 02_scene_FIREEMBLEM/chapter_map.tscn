@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cjv4f7nebacg5" path="res://02_scene_FIREEMBLEM/tres/itemtres.gd" id="7_m34gv"]
 [ext_resource type="Resource" uid="uid://bp26ap5rpr771" path="res://02_scene_FIREEMBLEM/tres/ironsword.tres" id="8_2hfw3"]
 [ext_resource type="Resource" uid="uid://cd8trvy6dxn37" path="res://02_scene_FIREEMBLEM/tres/ironlance.tres" id="9_8xcc7"]
+[ext_resource type="PackedScene" uid="uid://bnu7m6ttvvgdd" path="res://02_scene_FIREEMBLEM/unit_map_peg.tscn" id="10_2hfw3"]
 
 [node name="ChapterMap" type="CanvasLayer" unique_id=825377487]
 script = ExtResource("1_nyoxx")
@@ -45,16 +46,17 @@ script = ExtResource("3_3ycqu")
 
 [node name="UnitPath" parent="SubViewportContainer/SubViewport/GameBoard" unique_id=235026168 instance=ExtResource("1_7y3dj")]
 
-[node name="unit_map1" parent="SubViewportContainer/SubViewport/GameBoard" unique_id=1899849673 instance=ExtResource("7_imyoe")]
-position = Vector2(144, 96)
-unit_name = "Ribbed"
-inventory = Array[ExtResource("7_m34gv")]([ExtResource("9_8xcc7"), ExtResource("8_2hfw3")])
-
 [node name="unit_map2" parent="SubViewportContainer/SubViewport/GameBoard" unique_id=1824276446 instance=ExtResource("7_imyoe")]
 position = Vector2(96, 64)
 ally = false
 unit_name = "Mon"
-inventory = Array[ExtResource("7_m34gv")]([ExtResource("8_2hfw3"), ExtResource("9_8xcc7")])
+FEclass = "peg"
+inventory = Array[ExtResource("7_m34gv")]([ExtResource("9_8xcc7"), ExtResource("8_2hfw3")])
+
+[node name="unit_map" parent="SubViewportContainer/SubViewport/GameBoard" unique_id=1364571612 instance=ExtResource("10_2hfw3")]
+position = Vector2(144, 81)
+FEclass = "peg"
+inventory = Array[ExtResource("7_m34gv")]([ExtResource("9_8xcc7")])
 
 [node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=326008641]
 offset_right = 240.0

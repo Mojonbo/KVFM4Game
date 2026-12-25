@@ -81,7 +81,7 @@ func set_ally( maxHP:int, HP:int, charname:String, feclass:String, terrain:="gra
 		"cav":
 			ally_class = load("res://02_scene_FIREEMBLEM/battle_cav.tscn").instantiate()
 		_:
-			pass
+			ally_class = load("res://02_scene_FIREEMBLEM/battle_peg.tscn").instantiate()
 	add_child(ally_class)
 	ally_class.position = Vector2(120,80)
 	ally_class.initialize(ally_wep.weptype)
@@ -101,7 +101,7 @@ func set_enemy( maxHP:int, HP:int, charname:String, feclass:String, terrain:="gr
 		"cav":
 			enemy_class = load("res://02_scene_FIREEMBLEM/battle_cav.tscn").instantiate()
 		_:
-			pass
+			enemy_class = load("res://02_scene_FIREEMBLEM/battle_peg.tscn").instantiate()
 	add_child(enemy_class)
 	enemy_class.enemy = true
 	enemy_class.position = Vector2(120,80)

@@ -6,6 +6,10 @@ var tres_to_use : Boshi
 var destination_rect : Rect2
 
 func _ready() -> void:
+	if !tres_to_use.is_inside_tree():
+		printerr("Could not find Boshi game resource")
+		return
+	
 	mg_timer = timer_scene.instantiate()
 	mg_timer.initial_time = time_allowed
 	mg_timer.outoftime.connect(end_game, CONNECT_ONE_SHOT)
@@ -20,8 +24,10 @@ func _ready() -> void:
 		change_state( STATE.CONTROL )
 		destination_rect = tres_to_use.target_rect
 	else:
+		$Sprite2D.visible = false
 		var new_shell = shell_scene.instantiate()
 		new_shell.input_enable.connect(change_state, CONNECT_ONE_SHOT)
+		new_shell.input_enable.connect(show_cursor, CONNECT_ONE_SHOT)
 		mg_timer.outoftime.connect(new_shell.play_reveal, CONNECT_ONE_SHOT)
 		add_child(new_shell)
 
@@ -29,13 +35,18 @@ func end_game() -> void:
 	## Used for propagating signal from timer
 	if destination_rect.has_point($Sprite2D.position):
 		succeeded = true
-	else:
-		$x.position = $Sprite2D.position
-		$x.visible = true
-		$x.play("default")
+	#else:
+	#	$x.position = $Sprite2D.position
+	#	$x.visible = true
+	#	$x.play("default")
 	$circle.position = destination_rect.position + destination_rect.size/2
 	$circle.visible = true
 	$circle.play("default")
+	var tween = get_tree().create_tween()
+	if succeeded:
+		tween.tween_property($BG, "color", Color.HOT_PINK, 0.2)
+	else:
+		tween.tween_property($BG, "color", Color.DARK_BLUE, 0.2)
 	await get_tree().create_timer(0.5).timeout
 	microgame_end.emit(succeeded)
 
@@ -55,3 +66,6 @@ func _input(_event: InputEvent) -> void:
 	else:
 		## Microgame-specific input goes here. E.g.;
 		pass
+
+func show_cursor(_i) -> void:
+	$Sprite2D.visible = true

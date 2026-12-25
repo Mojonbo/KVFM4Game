@@ -312,6 +312,7 @@ region_enabled = true
 region_rect = Rect2(106, 3, 87, 40)
 
 [node name="miss" type="AnimatedSprite2D" parent="." unique_id=1007345443]
+z_index = 3
 position = Vector2(-40, 0)
 sprite_frames = SubResource("SpriteFrames_3lwp1")
 frame = 17

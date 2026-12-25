@@ -8,4 +8,5 @@ microgame_name = "GenoBoshi"
 category_tags = Array[int]([1])
 microgame_dir_path = "res://03_scene_CATS/findboshi.tscn"
 instruction_text = "Find Boshi!"
+unlocked = false
 metadata/_custom_type_script = "uid://cslv1ja220t0a"

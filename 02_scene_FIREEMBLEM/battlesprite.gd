@@ -25,6 +25,7 @@ Attacking sprites have z_index = 1, default sprites have z_index=0, mask z_index
 			
 var weapon : int = 0 ## should match enum index in Itemtres
 var attacking : bool = false
+var paused : bool = false
 
 signal attack_land( hit : bool )
 signal finished_attacking
@@ -48,6 +49,7 @@ func set_enemy() -> void:
 	$mask/AnimatedSprite2D2.material.set_shader_parameter("palette_row", 1)
 
 func return_to_default() -> void:
+	attacking = false
 	$AnimatedSprite2D.play( "default_" + str(weapon) )
 	$AnimatedSprite2D.z_index = 0
 	$mask.visible = true
@@ -62,6 +64,7 @@ func attack() -> void:
 
 func finish_attack() -> void:
 	$AnimatedSprite2D.play("atk_%s_end" % str(weapon) )
+	paused = false
 
 func dodge() -> void:
 	$mask.visible = false
@@ -71,5 +74,9 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	if attacking:
 		attacking = false
 		attack_land.emit()
-	else:
+		$AnimatedSprite2D.play("atk_%s_pause" % str(weapon))
+		paused = true
+	elif !paused:
+		$AnimatedSprite2D.play("default_%s" % str(weapon))
+		await get_tree().create_timer(0.5).timeout
 		finished_attacking.emit()

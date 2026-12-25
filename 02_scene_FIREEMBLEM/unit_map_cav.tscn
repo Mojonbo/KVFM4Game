@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bthx464sm1nle" path="res://02_scene_FIREEMBLEM/graphics_2d/palettes.png" id="3_b66rx"]
 [ext_resource type="SpriteFrames" uid="uid://bfibyi2l2f126" path="res://02_scene_FIREEMBLEM/tres/map_cav.tres" id="4_o3gvq"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6lbup"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mfk6k"]
 resource_local_to_scene = true
 shader = ExtResource("2_pa4oy")
 shader_parameter/palette = ExtResource("3_b66rx")
@@ -23,10 +23,9 @@ rotates = false
 cubic_interp = false
 loop = false
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PathFollow2D" unique_id=1727687186]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PathFollow2D" unique_id=1475481994]
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_6lbup")
+material = SubResource("ShaderMaterial_mfk6k")
 sprite_frames = ExtResource("4_o3gvq")
-animation = &"move_up"
-frame_progress = 0.17859806
+animation = &"highlight"
 offset = Vector2(0, -8)

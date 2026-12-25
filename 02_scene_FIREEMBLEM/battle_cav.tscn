@@ -157,6 +157,14 @@ animations = [{
 "speed": 20.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_1olr6")
+}],
+"loop": 1,
+"name": &"atk_0_pause",
+"speed": 5.0
+}, {
+"frames": [{
 "duration": 2.0,
 "texture": ExtResource("2_0nnbw")
 }, {
@@ -216,6 +224,14 @@ animations = [{
 "loop": 0,
 "name": &"atk_1_end",
 "speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_og2cu")
+}],
+"loop": 1,
+"name": &"atk_1_pause",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -331,7 +347,7 @@ script = ExtResource("2_aw23r")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1245476796]
 material = SubResource("ShaderMaterial_0nnbw")
 sprite_frames = SubResource("SpriteFrames_le3q8")
-animation = &"dodge_0"
+animation = &"atk_0_pause"
 
 [node name="mask" type="Sprite2D" parent="." unique_id=2056631418]
 clip_children = 1
