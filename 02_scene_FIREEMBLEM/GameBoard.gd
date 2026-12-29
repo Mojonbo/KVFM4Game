@@ -2,7 +2,7 @@ class_name GameBoard extends Node2D
 
 const DIRECTIONS = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]
 
-@export var battle_scene := load("res://02_scene_FIREEMBLEM/battle.tscn")
+@export var battle_scene := preload("res://02_scene_FIREEMBLEM/battle.tscn")
 @export var menu_scene := preload("res://02_scene_FIREEMBLEM/menu.tscn")
 @export var forecast_scene := preload("res://02_scene_FIREEMBLEM/combatforecast.tscn")
 
@@ -151,7 +151,7 @@ func _check_actions(cell: Vector2) -> void:
 
 func _make_attack_menu() -> void:
 	weapon_menu = menu_scene.instantiate()
-	weapon_menu.initialize( 1, true, _active_unit.inventory )
+	weapon_menu.initialize( 1, true, _active_unit.inventory, _active_unit.class_info.usable_weapons )
 	weapon_menu.attack_item.connect(_make_combat_forecast, CONNECT_ONE_SHOT)
 	weapon_menu.cancel.connect(_check_actions, CONNECT_ONE_SHOT)
 	add_child(weapon_menu)

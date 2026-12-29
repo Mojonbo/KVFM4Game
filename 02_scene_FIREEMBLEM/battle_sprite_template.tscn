@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://kg7v0k0732ub"]
+
+[ext_resource type="Script" uid="uid://btdgugtnig2j0" path="res://02_scene_FIREEMBLEM/battlesprite.gd" id="1_dj1cf"]
+[ext_resource type="Texture2D" uid="uid://3qsohwq8d50" path="res://02_scene_FIREEMBLEM/graphics_2d/cav_palette.png" id="2_4kdqw"]
+[ext_resource type="SpriteFrames" uid="uid://crejq4ubffavj" path="res://02_scene_FIREEMBLEM/tres/battle_peg_sprites.tres" id="3_dj1cf"]
+
+[sub_resource type="Shader" id="Shader_s4mag"]
+code = "shader_type canvas_item;
+
+//From KoBeWi
+//Loads texture with 2 rows of pixels, replaces colors from the top row with that below it
+
+uniform sampler2D palette : filter_nearest, repeat_disable;
+uniform bool skip_first_row = true;
+uniform bool use_palette_alpha = false;
+uniform int palette_row = 0;
+//uniform float fps = 6; //for animated loop
+
+void fragment() {
+	vec4 original_color = texture(TEXTURE, UV);
+	ivec3 colori = ivec3(round(original_color.rgb * 255.0));
+
+	ivec2 color_count = textureSize(palette, 0);
+
+	float idx = -1.0;
+	for (int i = 0; i < color_count.x; i++) {
+		vec3 color2 = texture(palette, vec2(float(i) / float(color_count.x - 1), 0)).rgb;
+		ivec3 colori2 = ivec3(round(color2 * 255.0));
+
+		if (colori == colori2) {
+			idx = float(i);
+			break;
+		}
+	}
+
+	if (idx >= 0.0) {
+		vec2 uv;
+		uv.x = idx / float(color_count.x - 1);
+		//uv.y = (mod(TIME * fps, max(float(color_count.y - 1 - int(skip_first_row)), 1.0)) + float(skip_first_row)) / float(color_count.y - 1);
+		uv.y = float(palette_row) / float(color_count.y - 1);
+
+		vec4 palette_color = texture(palette, uv);
+		COLOR = vec4(palette_color.rgb, mix(original_color.a, palette_color.a, float(use_palette_alpha)));
+	} else {
+		COLOR = original_color;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kdqw"]
+resource_local_to_scene = true
+shader = SubResource("Shader_s4mag")
+shader_parameter/palette = ExtResource("2_4kdqw")
+shader_parameter/skip_first_row = false
+shader_parameter/use_palette_alpha = false
+shader_parameter/palette_row = 0
+
+[sub_resource type="Gradient" id="Gradient_0nnbw"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3lwp1"]
+gradient = SubResource("Gradient_0nnbw")
+
+[sub_resource type="Shader" id="Shader_xk7dh"]
+code = "shader_type canvas_item;
+
+//From KoBeWi
+//Loads texture with 2 rows of pixels, replaces colors from the top row with that below it
+
+uniform sampler2D palette : filter_nearest, repeat_disable;
+uniform bool skip_first_row = true;
+uniform bool use_palette_alpha = false;
+uniform int palette_row = 0;
+//uniform float fps = 6; //for animated loop
+
+void fragment() {
+	vec4 original_color = texture(TEXTURE, UV);
+	ivec3 colori = ivec3(round(original_color.rgb * 255.0));
+
+	ivec2 color_count = textureSize(palette, 0);
+
+	float idx = -1.0;
+	for (int i = 0; i < color_count.x; i++) {
+		vec3 color2 = texture(palette, vec2(float(i) / float(color_count.x - 1), 0)).rgb;
+		ivec3 colori2 = ivec3(round(color2 * 255.0));
+
+		if (colori == colori2) {
+			idx = float(i);
+			break;
+		}
+	}
+
+	if (idx >= 0.0) {
+		vec2 uv;
+		uv.x = idx / float(color_count.x - 1);
+		//uv.y = (mod(TIME * fps, max(float(color_count.y - 1 - int(skip_first_row)), 1.0)) + float(skip_first_row)) / float(color_count.y - 1);
+		uv.y = float(palette_row) / float(color_count.y - 1);
+
+		vec4 palette_color = texture(palette, uv);
+		COLOR = vec4(palette_color.rgb, mix(original_color.a, palette_color.a, float(use_palette_alpha)));
+	} else {
+		COLOR = original_color;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xk7dh"]
+resource_local_to_scene = true
+shader = SubResource("Shader_xk7dh")
+shader_parameter/palette = ExtResource("2_4kdqw")
+shader_parameter/skip_first_row = false
+shader_parameter/use_palette_alpha = false
+shader_parameter/palette_row = 0
+
+[node name="BattleSprite" type="Node2D" unique_id=1159216582]
+script = ExtResource("1_dj1cf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1245476796]
+material = SubResource("ShaderMaterial_4kdqw")
+sprite_frames = ExtResource("3_dj1cf")
+animation = &"default_2"
+
+[node name="mask" type="Sprite2D" parent="." unique_id=2056631418]
+clip_children = 1
+z_index = 2
+position = Vector2(48, -4.000001)
+scale = Vector2(0.125, 55.999996)
+texture = SubResource("GradientTexture1D_3lwp1")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="mask" unique_id=730276005]
+visible = false
+material = SubResource("ShaderMaterial_xk7dh")
+position = Vector2(-384, 0.07142859)
+scale = Vector2(8, 0.017857144)
+sprite_frames = ExtResource("3_dj1cf")
+animation = &"default_2"
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

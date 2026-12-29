@@ -8,40 +8,40 @@ class_name Itemtres extends Resource
 @export var wrange : Array[int] = [1]
 @export var uses : int = 30 ## Completely arbitrary for this microgame
 
-enum TYPE { SWORD, LANCE, AXE, ANIMA, DARK, LIGHT }
-@export var weptype : TYPE
+#enum TYPE { SWORD, LANCE, AXE, ANIMA, DARK, LIGHT }
+@export_flags("SWORD", "LANCE", "AXE", "ANIMA", "DARK", "LIGHT") var weptype = 0
 
-func return_effectiveness( type1 : TYPE, type2 : TYPE ) -> int:
+func return_effectiveness( type1 : int, type2 : int ) -> int:
 	## Returns 1 if type1 is effective, 2 if type2 is effective, 0 if neutral
 	match type1:
-		TYPE.SWORD:
-			if type2 == TYPE.LANCE:
+		1:
+			if type2 == 2:
 				return -1
-			elif type2 == TYPE.AXE:
+			elif type2 == 3:
 				return 1
-		TYPE.LANCE:
-			if type2 == TYPE.AXE:
+		2:
+			if type2 == 3:
 				return -1
-			elif type2 == TYPE.SWORD:
+			elif type2 == 1:
 				return 1
-		TYPE.AXE:
-			if type2 == TYPE.SWORD:
+		3:
+			if type2 == 1:
 				return -1
-			elif type2 == TYPE.LANCE:
+			elif type2 == 2:
 				return 1
-		TYPE.ANIMA:
-			if type2 == TYPE.DARK:
+		4:
+			if type2 == 5:
 				return -1
-			elif type2 == TYPE.LIGHT:
+			elif type2 == 6:
 				return 1
-		TYPE.DARK:
-			if type2 == TYPE.LIGHT:
+		5:
+			if type2 == 6:
 				return -1
-			elif type2 == TYPE.ANIMA:
+			elif type2 == 4:
 				return 1
 		_:
-			if type2 == TYPE.ANIMA:
+			if type2 == 4:
 				return -1
-			elif type2 == TYPE.LIGHT:
+			elif type2 == 5:
 				return 1
 	return 0

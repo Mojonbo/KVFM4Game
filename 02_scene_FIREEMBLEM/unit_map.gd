@@ -1,15 +1,28 @@
+@tool
 class_name unit_map extends Path2D
 
 @export var grid_to_use : grid = preload("res://02_scene_FIREEMBLEM/tres/test_grid.tres") #TODO this will just be the parent later
-@export var move_range := 6 #TODO this will be loaded from unit_info tres later
-@export var move_speed := 200.0 #TODO this will be changed from an autoload later
 
-@export var ally: bool = true
+@export var class_info : ClassInfo:
+	set(new_class_info):
+		class_info = new_class_info
+		_on_resource_set()
 
-@export var unit_name : String = "filler"
+var FEclass : int # Index of the enum in the ClassInfo tres
+var move_range : int 
+
+@export var ally: bool = true:
+	set(_a):
+		ally = _a
+		$PathFollow2D/AnimatedSprite2D.flip_h = !ally
+		if ally:
+			$PathFollow2D/AnimatedSprite2D.material.set_shader_parameter("palette_row", 0)
+		else:
+			$PathFollow2D/AnimatedSprite2D.material.set_shader_parameter("palette_row", 1)
+@export var unit_name : String = "Filler"
+@export var move_speed := 200.0 #NOTE this is a universal constant, changed here for testing
 @export var max_HP : int = 30
 @export var HP : int = 30
-@export var FEclass : String = "cav"
 @export var inventory : Array[ Itemtres ]
 
 var current_cell := Vector2.ZERO
@@ -28,12 +41,16 @@ signal move_started
 
 @onready var _cursor: cursor = $"../../Cursor"
 
+func _on_resource_set() -> void:
+	FEclass = class_info.FEclass
+	move_range = class_info.move_range
+	$PathFollow2D/AnimatedSprite2D.sprite_frames = class_info.map_sprite_tres
+	$PathFollow2D/AnimatedSprite2D.play("idle")
+
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	set_anim("idle")
-	if ally:
-		_sprite.material.set_shader_parameter("palette_row", 0)
-	else:
-		_sprite.material.set_shader_parameter("palette_row", 1)
 	move_finished.connect( _cursor.set_active )
 	move_started.connect( _cursor.set_inactive )
 	## Snap to cell

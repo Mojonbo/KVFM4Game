@@ -26,10 +26,10 @@ signal finished
 func _ready() -> void:
 	ally_wep = ally_info.inventory[0]
 	enemy_wep = enemy_info.inventory[0]
-	set_ally( ally_info.max_HP, ally_info.HP, ally_info.unit_name, ally_info.FEclass, "grass" )
+	set_ally( ally_info.max_HP, ally_info.HP, ally_info.unit_name, ally_info.class_info.battle_sprite_tres, "grass" )
 	ally_class.attack_land.connect(on_ally_attack_land)
 	ally_class.finished_attacking.connect(emit_finish)
-	set_enemy( enemy_info.max_HP, enemy_info.HP, enemy_info.unit_name, enemy_info.FEclass, "forest")
+	set_enemy( enemy_info.max_HP, enemy_info.HP, enemy_info.unit_name, enemy_info.class_info.battle_sprite_tres, "forest")
 	calc_stats()
 	await get_tree().create_timer(1.0).timeout
 	ally_class.attack()
@@ -70,18 +70,15 @@ func calc_stats() -> void:
 	$leftstats/dmg.text = str(enemy_wep.mt - triangle )
 	$leftstats/crt.text = str(enemy_wep.crit )
 
-func set_ally( maxHP:int, HP:int, charname:String, feclass:String, terrain:="grass" ) -> void:
+func set_ally( maxHP:int, HP:int, charname:String, classsprites : SpriteFrames, terrain:="grass" ) -> void:
 	## Hit stats are ignored for now, and set later with the weapon triangle icons
 	$hpbarright.initialize( maxHP, HP )
 	$hpbarright.position = Vector2(150,146)
 	$wepright.region_rect = ally_wep.icon_rect
 	$rightwep.text = ally_wep.wepname
 	$rightname.text = charname
-	match feclass:
-		"cav":
-			ally_class = load("res://02_scene_FIREEMBLEM/battle_cav.tscn").instantiate()
-		_:
-			ally_class = load("res://02_scene_FIREEMBLEM/battle_peg.tscn").instantiate()
+	ally_class = load("res://02_scene_FIREEMBLEM/battle_sprite_template.tscn").instantiate()
+	ally_class.set_sprites(classsprites)
 	add_child(ally_class)
 	ally_class.position = Vector2(120,80)
 	ally_class.initialize(ally_wep.weptype)
@@ -91,17 +88,14 @@ func set_ally( maxHP:int, HP:int, charname:String, feclass:String, terrain:="gra
 		_:
 			$rightground.region_rect = Rect2(106,734,87,40)
 	
-func set_enemy( maxHP:int, HP:int, charname:String, feclass:String, terrain:="grass") -> void:
+func set_enemy( maxHP:int, HP:int, charname:String, classsprites:SpriteFrames, terrain:="grass") -> void:
 	$hpbarleft.initialize( maxHP, HP )
 	$hpbarleft.position = Vector2(29,146)
 	$wepleft.region_rect = enemy_wep.icon_rect
 	$leftwep.text = enemy_wep.wepname
 	$leftname.text = charname
-	match feclass:
-		"cav":
-			enemy_class = load("res://02_scene_FIREEMBLEM/battle_cav.tscn").instantiate()
-		_:
-			enemy_class = load("res://02_scene_FIREEMBLEM/battle_peg.tscn").instantiate()
+	enemy_class = load("res://02_scene_FIREEMBLEM/battle_sprite_template.tscn").instantiate()
+	enemy_class.set_sprites(classsprites)
 	add_child(enemy_class)
 	enemy_class.enemy = true
 	enemy_class.position = Vector2(120,80)

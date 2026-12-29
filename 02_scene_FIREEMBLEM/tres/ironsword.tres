@@ -9,4 +9,5 @@ icon_rect = Rect2(1, 1, 16, 16)
 mt = 5
 hit = 80
 crit = 4
+weptype = 1
 metadata/_custom_type_script = "uid://cjv4f7nebacg5"

@@ -23,12 +23,16 @@ Attacking sprites have z_index = 1, default sprites have z_index=0, mask z_index
 		else:
 			set_ally()
 			
-var weapon : int = 0 ## should match enum index in Itemtres
+var weapon : int = 1 ## should match bitflag value in Itemtres
 var attacking : bool = false
 var paused : bool = false
 
 signal attack_land( hit : bool )
 signal finished_attacking
+
+func set_sprites( tres_to_use : SpriteFrames) -> void:
+	$AnimatedSprite2D.sprite_frames = tres_to_use
+	$mask/AnimatedSprite2D2.sprite_frames = tres_to_use
 
 func initialize( wep_to_use : int ) -> void:
 	if enemy:

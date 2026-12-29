@@ -23,9 +23,9 @@ func _process(_delta: float) -> void:
 		$Highlight.global_position = $MarginContainer/VBoxContainer.get_child(current_index).global_position + Vector2(0, 5)
 		$Highlight.size.x = $MarginContainer/VBoxContainer.size.x
 
-func initialize( newmode : MODE , attack_avail : bool = false, inv : Array[Itemtres] = [] ) -> void:
+func initialize( newmode : MODE , attack_avail : bool = false, inv : Array[Itemtres] = [], usable_wep_bit : int = 0 ) -> void:
 	## In this case, actions are either "attack+wait" or just "wait".
-	## Items pulls from all items available.
+	## Items pulls from all items available and filters by class usage.
 	mode = newmode
 	if mode == MODE.ACTIONS:
 		if attack_avail:
@@ -37,6 +37,8 @@ func initialize( newmode : MODE , attack_avail : bool = false, inv : Array[Itemt
 		$MarginContainer/VBoxContainer.add_child(wait_label)
 	else:
 		for i in inv:
+			if !bool( (usable_wep_bit<<1) & (1 << i.weptype) ): #bit flags don't align
+				continue
 			var new_label = itemrow_scene.instantiate()
 			new_label.item_to_use = i
 			$MarginContainer/VBoxContainer.add_child(new_label)
