@@ -15,14 +15,8 @@ func _on_area_entered(a: Node2D) -> void:
 	if a.name == "StickerButtonNode":
 		a.visible = true
 		sticker_button_state = STICKER_BUTTON_HOVER
-	#if a.name == 'StickerArea2D':
-		#sticker_individual_state = STICKER_HOVER
-		#active_sticker = a.get_parent()
 
 func _on_area_exited(a: Node2D) -> void:
 	if a.name == "StickerButtonNode":
 		a.visible = false
 		sticker_button_state = STICKER_BUTTON_NON_HOVER
-	#if a.name == 'StickerArea2D':
-		#sticker_individual_state = STICKER_NON_HOVER
-		#active_sticker = null
