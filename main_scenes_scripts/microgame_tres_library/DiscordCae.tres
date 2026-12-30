@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MicrogameLoader" format=3 uid="uid://vk3mk4xfsvka"]
+
+[ext_resource type="Script" uid="uid://cslv1ja220t0a" path="res://resource_scripts/microgame.gd" id="1_40wjt"]
+
+[resource]
+script = ExtResource("1_40wjt")
+microgame_name = "Discord Cae"
+category_tags = Array[int]([3])
+microgame_dir_path = "res://04_scene_DISCORDCAE/discord_view.tscn"
+instruction_text = "Post a Cae Sticker!"
+metadata/_custom_type_script = "uid://cslv1ja220t0a"
