@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2pv4e53pibsx"]
+
+[ext_resource type="Texture2D" uid="uid://bckjix81vwc1q" path="res://04_scene_DISCORDCAE/graphics_2d/stickers/blank.png" id="1_0rgim"]
+[ext_resource type="Script" uid="uid://dkqq2wgtgc4s7" path="res://04_scene_DISCORDCAE/sticker.gd" id="1_ndfof"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdbfr"]
+size = Vector2(96, 96)
+
+[node name="Sticker" type="Control" unique_id=1664668339]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ndfof")
+
+[node name="StickerArea2D" type="Area2D" parent="." unique_id=879604974]
+collision_layer = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="StickerArea2D" unique_id=658965679]
+texture = ExtResource("1_0rgim")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StickerArea2D" unique_id=1281414984]
+position = Vector2(48, 48)
+shape = SubResource("RectangleShape2D_jdbfr")
