@@ -79,7 +79,7 @@ position = Vector2(640, 360)
 texture = ExtResource("2_co0ej")
 
 [node name="StickerMenuNode" type="Node2D" parent="." unique_id=78877350]
-position = Vector2(834, 320)
+position = Vector2(1150, 500)
 
 [node name="Sprite2D" type="Sprite2D" parent="StickerMenuNode" unique_id=1606923926]
 texture = ExtResource("3_0egd5")
@@ -94,7 +94,7 @@ theme_override_constants/v_separation = 104
 columns = 4
 
 [node name="StickerButtonNode" type="Area2D" parent="." unique_id=1073026964]
-position = Vector2(997, 595.5)
+position = Vector2(1317, 775)
 collision_layer = 2
 
 [node name="StickerHover" type="Sprite2D" parent="StickerButtonNode" unique_id=294021066]
@@ -106,7 +106,7 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_6figk")
 
 [node name="CursorNode" type="Area2D" parent="." unique_id=524449911]
-position = Vector2(640, 180)
+position = Vector2(749, 289)
 collision_mask = 6
 script = ExtResource("4_0egd5")
 
@@ -120,7 +120,7 @@ shape = SubResource("RectangleShape2D_jdbfr")
 
 [node name="circle" type="AnimatedSprite2D" parent="." unique_id=941139953]
 visible = false
-position = Vector2(536.00006, 160)
+position = Vector2(1165, 534)
 scale = Vector2(1.5049999, 1.5049999)
 sprite_frames = SubResource("SpriteFrames_3lwp1")
 frame = 2
@@ -128,7 +128,7 @@ frame_progress = 1.0
 
 [node name="x" type="AnimatedSprite2D" parent="." unique_id=313063359]
 visible = false
-position = Vector2(779, 249)
+position = Vector2(1170, 521)
 sprite_frames = SubResource("SpriteFrames_le3q8")
 frame = 3
 frame_progress = 1.0

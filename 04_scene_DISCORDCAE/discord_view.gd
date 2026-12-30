@@ -74,8 +74,8 @@ func _process(_delta: float) -> void:
 	
 func _handle_cursor(_delta):
 	var dir_change = Input.get_vector('dir_left','dir_right','dir_up','dir_down')
-	cursor_node.position.x = clamp(cursor_node.position.x + (dir_change.x * speed_mult * _delta), 0, 1200)
-	cursor_node.position.y = clamp(cursor_node.position.y + (dir_change.y * speed_mult * _delta), 0, 630)
+	cursor_node.position.x = clamp(cursor_node.position.x + (dir_change.x * speed_mult * _delta), 480, 1440)
+	cursor_node.position.y = clamp(cursor_node.position.y + (dir_change.y * speed_mult * _delta), 260, 810)
 
 func _handle_input(_delta):
 	if cursor_node.sticker_button_state == cursor_node.STICKER_BUTTON_HOVER:
