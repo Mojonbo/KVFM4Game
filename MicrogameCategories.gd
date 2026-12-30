@@ -1,3 +1,3 @@
 extends Node
 
-enum CATEGORY { NVOLT, KILLA, POKE }
+enum CATEGORY { NVOLT, KILLA, POKE, DISCORDCAE }
