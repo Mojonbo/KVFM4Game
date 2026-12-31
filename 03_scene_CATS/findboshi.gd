@@ -6,9 +6,9 @@ var tres_to_use : Boshi
 var destination_rect : Rect2
 
 func _ready() -> void:
-	if !tres_to_use.is_inside_tree():
-		printerr("Could not find Boshi game resource")
-		return
+	#if !tres_to_use.is_inside_tree():
+	#	printerr("Could not find Boshi game resource")
+	#	return
 	
 	mg_timer = timer_scene.instantiate()
 	mg_timer.initial_time = time_allowed
@@ -18,6 +18,7 @@ func _ready() -> void:
 	## Microgame-specific setting of nodes based on difficulty parameter goes here
 	tres_to_use = cat_tres[ randi_range(0,len(cat_tres)-1) ]
 	change_state( STATE.DISABLED )
+	$Sprite2D/darkness.visible = tres_to_use.dark
 	if !tres_to_use.cups:
 		$TextureRect.texture = load( tres_to_use.image_path )
 		await get_tree().create_timer(0.3).timeout # Wait an arbitrary moment before enabling control
