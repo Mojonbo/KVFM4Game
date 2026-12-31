@@ -3,15 +3,7 @@ class_name unit_map extends Path2D
 
 @export var grid_to_use : grid = preload("res://02_scene_FIREEMBLEM/tres/test_grid.tres") #TODO this will just be the parent later
 
-@export var class_info : ClassInfo:
-	set(new_class_info):
-		class_info = new_class_info
-		_on_resource_set()
-
-var FEclass : int # Index of the enum in the ClassInfo tres
-var move_range : int 
-
-@export var ally: bool = true:
+@export var ally: bool = true :
 	set(_a):
 		ally = _a
 		$PathFollow2D/AnimatedSprite2D.flip_h = !ally
@@ -19,14 +11,24 @@ var move_range : int
 			$PathFollow2D/AnimatedSprite2D.material.set_shader_parameter("palette_row", 0)
 		else:
 			$PathFollow2D/AnimatedSprite2D.material.set_shader_parameter("palette_row", 1)
-@export var unit_name : String = "Filler"
-@export var move_speed := 200.0 #NOTE this is a universal constant, changed here for testing
+
+@export var class_tres : ClassInfo :
+	set(new_class_tres):
+		class_tres = new_class_tres
+		move_range = class_tres.move_range
+		$PathFollow2D/AnimatedSprite2D.sprite_frames = class_tres.map_sprite_tres
+		$PathFollow2D/AnimatedSprite2D.play("idle")
+
+@export var unit_name : String = "filler"
 @export var max_HP : int = 30
 @export var HP : int = 30
 @export var inventory : Array[ Itemtres ]
 
 var current_cell := Vector2.ZERO
 var prev_pos := Vector2.ZERO
+
+var move_range := 0
+var move_speed := 200.0
 
 signal move_finished
 signal move_started
@@ -41,16 +43,14 @@ signal move_started
 
 @onready var _cursor: cursor = $"../../Cursor"
 
-func _on_resource_set() -> void:
-	FEclass = class_info.FEclass
-	move_range = class_info.move_range
-	$PathFollow2D/AnimatedSprite2D.sprite_frames = class_info.map_sprite_tres
-	$PathFollow2D/AnimatedSprite2D.play("idle")
-
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	set_anim("idle")
+	if ally:
+		_sprite.material.set_shader_parameter("palette_row", 0)
+	else:
+		_sprite.material.set_shader_parameter("palette_row", 1)
 	move_finished.connect( _cursor.set_active )
 	move_started.connect( _cursor.set_inactive )
 	## Snap to cell
@@ -100,8 +100,6 @@ func reset_anim() -> void:
 	_sprite.play("idle")
 
 func set_sprite( col: String ) -> void:
-	#TODO will access a class.tres within unit_info.tres to load the sprites
-	#then appropriately recolors them based on faction, also saved in unit_info
 	match col:
 		"blue":
 			_sprite.material.set_shader_parameter("palette_row", 0)

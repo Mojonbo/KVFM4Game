@@ -1,0 +1,159 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d6bbdu3um33s"]
+
+[ext_resource type="Texture2D" uid="uid://deubqtcqsmoa2" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l1.png" id="1_eryui"]
+[ext_resource type="Texture2D" uid="uid://ckcftkk7bwl2a" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l2.png" id="2_orki5"]
+[ext_resource type="Texture2D" uid="uid://cb40csaxdmx2i" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l3.png" id="3_2cb0f"]
+[ext_resource type="Texture2D" uid="uid://kwmsncyaixe" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l4.png" id="4_xyph5"]
+[ext_resource type="Texture2D" uid="uid://cnrqs1acuo5nd" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l9_FRONT.png" id="5_eryui"]
+[ext_resource type="Texture2D" uid="uid://bmltg8hr1by8a" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l10_FRONT.png" id="6_orki5"]
+[ext_resource type="Texture2D" uid="uid://cfbo0iuo1r3tm" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l11_FRONT.png" id="7_2cb0f"]
+[ext_resource type="Texture2D" uid="uid://duqkxo0s5y46f" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l12_FRONT.png" id="8_xyph5"]
+[ext_resource type="Texture2D" uid="uid://be7ua8qltn4ji" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l13.png" id="9_motrg"]
+[ext_resource type="Texture2D" uid="uid://cmy1lgwhfahxu" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l14.png" id="10_j6gbc"]
+[ext_resource type="Texture2D" uid="uid://dfqiad5yrkyy" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l14_b.png" id="11_ebrb0"]
+[ext_resource type="Texture2D" uid="uid://b4p1iycgt0btq" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l15.png" id="12_hg0d6"]
+[ext_resource type="Texture2D" uid="uid://dltomevrfikqa" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l16.png" id="13_urx63"]
+[ext_resource type="Texture2D" uid="uid://cyk8apsjjjvlx" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l17.png" id="14_dahgx"]
+[ext_resource type="Texture2D" uid="uid://5hlj8j4rt5jo" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l18.png" id="15_vuxvu"]
+[ext_resource type="Texture2D" uid="uid://3df5ll83ekvf" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l19.png" id="16_xs5ct"]
+[ext_resource type="Texture2D" uid="uid://cfcfc5ag755mm" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l20.png" id="17_yvk2t"]
+[ext_resource type="Texture2D" uid="uid://blw2iyjo7b62i" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l20_b.png" id="18_s6s4w"]
+[ext_resource type="Texture2D" uid="uid://tuk8awxnxk4r" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l21.png" id="19_b1iit"]
+[ext_resource type="Texture2D" uid="uid://dq83rr5awh6c1" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l22.png" id="20_btl3x"]
+[ext_resource type="Texture2D" uid="uid://dnnb4fownnj4x" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l23.png" id="21_steks"]
+[ext_resource type="Texture2D" uid="uid://c10b2yjg6kha0" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l24.png" id="22_0b766"]
+[ext_resource type="Texture2D" uid="uid://chwuyi8uevb12" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l25.png" id="23_frhnf"]
+[ext_resource type="Texture2D" uid="uid://b1c51fq1l6wc7" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l26.png" id="24_68buo"]
+[ext_resource type="Texture2D" uid="uid://bho320a4r1b2e" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l5_FRONT.png" id="25_30cyr"]
+[ext_resource type="Texture2D" uid="uid://dibsobmuvvgrw" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l6_FRONT.png" id="26_c5x4d"]
+[ext_resource type="Texture2D" uid="uid://mn6kgnk1n0tg" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l7_FRONT.png" id="27_4hxr7"]
+[ext_resource type="Texture2D" uid="uid://qraffe63g16b" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/attack_l8_FRONT.png" id="28_dj4d4"]
+[ext_resource type="Texture2D" uid="uid://ch7wj7kftuhi6" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/dodge_l1.png" id="29_ixogr"]
+[ext_resource type="Texture2D" uid="uid://vh2xeh0ph8de" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/dodge_l2.png" id="30_oi7um"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_eryui")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_orki5")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_2cb0f")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_xyph5")
+}],
+"loop": 0,
+"name": &"atk_2_begin",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("5_eryui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_orki5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_2cb0f")
+}, {
+"duration": 5.0,
+"texture": ExtResource("8_xyph5")
+}, {
+"duration": 2.0,
+"texture": ExtResource("9_motrg")
+}, {
+"duration": 4.0,
+"texture": ExtResource("10_j6gbc")
+}, {
+"duration": 4.0,
+"texture": ExtResource("11_ebrb0")
+}, {
+"duration": 4.0,
+"texture": ExtResource("12_hg0d6")
+}, {
+"duration": 2.0,
+"texture": ExtResource("13_urx63")
+}, {
+"duration": 4.0,
+"texture": ExtResource("14_dahgx")
+}, {
+"duration": 2.0,
+"texture": ExtResource("15_vuxvu")
+}, {
+"duration": 4.0,
+"texture": ExtResource("16_xs5ct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_yvk2t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_s6s4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_b1iit")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_btl3x")
+}, {
+"duration": 2.0,
+"texture": ExtResource("21_steks")
+}, {
+"duration": 2.0,
+"texture": ExtResource("22_0b766")
+}, {
+"duration": 2.0,
+"texture": ExtResource("23_frhnf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_68buo")
+}],
+"loop": 0,
+"name": &"atk_2_end",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("25_30cyr")
+}, {
+"duration": 2.0,
+"texture": ExtResource("26_c5x4d")
+}, {
+"duration": 2.0,
+"texture": ExtResource("27_4hxr7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_dj4d4")
+}],
+"loop": 0,
+"name": &"atk_2_pause",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_eryui")
+}],
+"loop": 1,
+"name": &"default_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("29_ixogr")
+}, {
+"duration": 26.0,
+"texture": ExtResource("30_oi7um")
+}, {
+"duration": 2.0,
+"texture": ExtResource("29_ixogr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_eryui")
+}],
+"loop": 0,
+"name": &"dodge_2",
+"speed": 30.0
+}]

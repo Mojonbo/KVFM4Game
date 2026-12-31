@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ClassInfo" format=3 uid="uid://digd4087qepor"]
+
+[ext_resource type="SpriteFrames" uid="uid://ddubmvxyc5vum" path="res://02_scene_FIREEMBLEM/tres/battle_cav_sprites.tres" id="1_ov024"]
+[ext_resource type="SpriteFrames" uid="uid://bfibyi2l2f126" path="res://02_scene_FIREEMBLEM/tres/map_cav.tres" id="2_ba6do"]
+[ext_resource type="Script" uid="uid://bijii1yovdp2s" path="res://02_scene_FIREEMBLEM/tres/class_info.gd" id="3_85umv"]
+
+[resource]
+script = ExtResource("3_85umv")
+map_sprite_tres = ExtResource("2_ba6do")
+battle_sprite_tres = ExtResource("1_ov024")
+battle_z = 1
+usable_weapons = 3
+metadata/_custom_type_script = "uid://bijii1yovdp2s"

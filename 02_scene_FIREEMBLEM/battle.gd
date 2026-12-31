@@ -26,10 +26,11 @@ signal finished
 func _ready() -> void:
 	ally_wep = ally_info.inventory[0]
 	enemy_wep = enemy_info.inventory[0]
-	set_ally( ally_info.max_HP, ally_info.HP, ally_info.unit_name, ally_info.class_info.battle_sprite_tres, "grass" )
+	set_ally( "grass" ) #TODO recognize this from unit info
 	ally_class.attack_land.connect(on_ally_attack_land)
 	ally_class.finished_attacking.connect(emit_finish)
-	set_enemy( enemy_info.max_HP, enemy_info.HP, enemy_info.unit_name, enemy_info.class_info.battle_sprite_tres, "forest")
+	set_enemy( "forest")
+	enemy_class.attack_land.connect(on_enemy_attack_land)
 	calc_stats()
 	await get_tree().create_timer(1.0).timeout
 	ally_class.attack()
@@ -43,10 +44,24 @@ func on_ally_attack_land() -> void:
 		$hpbarleft.change_value(-int($rightstats/dmg.text))
 		_shake(5.0)
 
+func on_enemy_attack_land() -> void:
+	if destined_to_miss:
+		$hit.flip_h = true
+		$hit.play("default")
+		$hpbarright.change_value(-int($leftstats/dmg.text))
+		_shake(5.0)
+	else:
+		$enemymiss.play("default")
+		ally_class.dodge()
+
 func on_attack_result_finish() -> void:
 	ally_class.finish_attack()
 
+func on_enemy_attack_result_finish() -> void:
+	enemy_class.finish_attack()
+
 func emit_finish() -> void:
+	enemy_class.attack()
 	finished.emit()
 
 func calc_stats() -> void:
@@ -70,15 +85,16 @@ func calc_stats() -> void:
 	$leftstats/dmg.text = str(enemy_wep.mt - triangle )
 	$leftstats/crt.text = str(enemy_wep.crit )
 
-func set_ally( maxHP:int, HP:int, charname:String, classsprites : SpriteFrames, terrain:="grass" ) -> void:
+func set_ally( terrain:="grass" ) -> void:
 	## Hit stats are ignored for now, and set later with the weapon triangle icons
-	$hpbarright.initialize( maxHP, HP )
+	$hpbarright.initialize( ally_info.max_HP, ally_info.HP )
 	$hpbarright.position = Vector2(150,146)
 	$wepright.region_rect = ally_wep.icon_rect
 	$rightwep.text = ally_wep.wepname
-	$rightname.text = charname
+	$rightname.text = ally_info.unit_name
 	ally_class = load("res://02_scene_FIREEMBLEM/battle_sprite_template.tscn").instantiate()
-	ally_class.set_sprites(classsprites)
+	ally_class.set_sprites( ally_info.class_tres.battle_sprite_tres, ally_info.class_tres.battle_sprite_FRONT_tres )
+	ally_class.battle_z = ally_info.class_tres.battle_z
 	add_child(ally_class)
 	ally_class.position = Vector2(120,80)
 	ally_class.initialize(ally_wep.weptype)
@@ -88,14 +104,15 @@ func set_ally( maxHP:int, HP:int, charname:String, classsprites : SpriteFrames, 
 		_:
 			$rightground.region_rect = Rect2(106,734,87,40)
 	
-func set_enemy( maxHP:int, HP:int, charname:String, classsprites:SpriteFrames, terrain:="grass") -> void:
-	$hpbarleft.initialize( maxHP, HP )
+func set_enemy( terrain:="grass") -> void:
+	$hpbarleft.initialize( enemy_info.max_HP, enemy_info.HP )
 	$hpbarleft.position = Vector2(29,146)
 	$wepleft.region_rect = enemy_wep.icon_rect
 	$leftwep.text = enemy_wep.wepname
-	$leftname.text = charname
+	$leftname.text = enemy_info.unit_name
 	enemy_class = load("res://02_scene_FIREEMBLEM/battle_sprite_template.tscn").instantiate()
-	enemy_class.set_sprites(classsprites)
+	enemy_class.set_sprites( enemy_info.class_tres.battle_sprite_tres, enemy_info.class_tres.battle_sprite_FRONT_tres )
+	enemy_class.battle_z = enemy_info.class_tres.battle_z
 	add_child(enemy_class)
 	enemy_class.enemy = true
 	enemy_class.position = Vector2(120,80)

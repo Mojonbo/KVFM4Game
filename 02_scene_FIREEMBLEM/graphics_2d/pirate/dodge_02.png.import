@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsm15w0dvsvh8"
-path="res://.godot/imported/gb_8_small.png-0b25484bef8fdd59e6ed06d0828b0217.ctex"
+uid="uid://vvmadnkaehdm"
+path="res://.godot/imported/dodge_02.png-4411c54b00a6f3018ead19a04e5e0c78.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://03_scene_CATS/graphics_2d/gb_8_small.png"
-dest_files=["res://.godot/imported/gb_8_small.png-0b25484bef8fdd59e6ed06d0828b0217.ctex"]
+source_file="res://02_scene_FIREEMBLEM/graphics_2d/pirate/dodge_02.png"
+dest_files=["res://.godot/imported/dodge_02.png-4411c54b00a6f3018ead19a04e5e0c78.ctex"]
 
 [params]
 

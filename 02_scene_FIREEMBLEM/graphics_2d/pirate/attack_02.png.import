@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba3lobgjivbti"
-path="res://.godot/imported/gb_6.png-c6084f27e7c7bc9c425526e2ebb93b04.ctex"
+uid="uid://tamlwdyqoi2e"
+path="res://.godot/imported/attack_02.png-37d3095e9f10c9d6f950bf4185a5c924.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://03_scene_CATS/graphics_2d/gb_6.png"
-dest_files=["res://.godot/imported/gb_6.png-c6084f27e7c7bc9c425526e2ebb93b04.ctex"]
+source_file="res://02_scene_FIREEMBLEM/graphics_2d/pirate/attack_02.png"
+dest_files=["res://.godot/imported/attack_02.png-37d3095e9f10c9d6f950bf4185a5c924.ctex"]
 
 [params]
 

@@ -6,33 +6,16 @@
 [ext_resource type="Script" uid="uid://btja3vq6bjvqw" path="res://02_scene_FIREEMBLEM/GameBoard.gd" id="3_3ycqu"]
 [ext_resource type="PackedScene" uid="uid://d2ojt0o2rs8ym" path="res://02_scene_FIREEMBLEM/tile_highlights.tscn" id="3_b02dh"]
 [ext_resource type="Texture2D" uid="uid://be1sbkxqo7qwk" path="res://02_scene_FIREEMBLEM/graphics_2d/prologue.png" id="6_b02dh"]
+[ext_resource type="Resource" uid="uid://b2yvkomni0kbb" path="res://02_scene_FIREEMBLEM/tres/class_info_peg.tres" id="7_m34gv"]
+[ext_resource type="Resource" uid="uid://digd4087qepor" path="res://02_scene_FIREEMBLEM/tres/class_info_cav.tres" id="10_2hfw3"]
 [ext_resource type="Script" uid="uid://cjv4f7nebacg5" path="res://02_scene_FIREEMBLEM/tres/itemtres.gd" id="10_8e0k8"]
 [ext_resource type="Resource" uid="uid://cd8trvy6dxn37" path="res://02_scene_FIREEMBLEM/tres/ironlance.tres" id="11_5rr4v"]
 [ext_resource type="PackedScene" uid="uid://td32vn2rbt8t" path="res://02_scene_FIREEMBLEM/unit_map_template.tscn" id="11_8e0k8"]
-[ext_resource type="SpriteFrames" uid="uid://crejq4ubffavj" path="res://02_scene_FIREEMBLEM/tres/battle_peg_sprites.tres" id="12_5rr4v"]
-[ext_resource type="SpriteFrames" uid="uid://cb658162y4pi0" path="res://02_scene_FIREEMBLEM/tres/map_peg.tres" id="13_8lroy"]
 [ext_resource type="Resource" uid="uid://bp26ap5rpr771" path="res://02_scene_FIREEMBLEM/tres/ironsword.tres" id="14_8lroy"]
-[ext_resource type="Script" uid="uid://bijii1yovdp2s" path="res://02_scene_FIREEMBLEM/tres/class_info.gd" id="14_ppemg"]
-
-[sub_resource type="Resource" id="Resource_82q0e"]
-script = ExtResource("14_ppemg")
-FEclass = 1
-map_sprite_tres = ExtResource("13_8lroy")
-battle_sprite_tres = ExtResource("12_5rr4v")
-usable_weapons = 2
-metadata/_custom_type_script = "uid://bijii1yovdp2s"
-
-[sub_resource type="Resource" id="Resource_3lwp1"]
-script = ExtResource("14_ppemg")
-FEclass = 1
-map_sprite_tres = ExtResource("13_8lroy")
-battle_sprite_tres = ExtResource("12_5rr4v")
-usable_weapons = 2
-metadata/_custom_type_script = "uid://bijii1yovdp2s"
 
 [node name="ChapterMap" type="CanvasLayer" unique_id=825377487]
 script = ExtResource("1_nyoxx")
-time_allowed = 6
+time_allowed = 18
 metadata/_edit_vertical_guides_ = [480.0]
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=210710585]
@@ -66,18 +49,18 @@ script = ExtResource("3_3ycqu")
 
 [node name="UnitPath" parent="SubViewportContainer/SubViewport/GameBoard" unique_id=235026168 instance=ExtResource("1_7y3dj")]
 
-[node name="peg" parent="SubViewportContainer/SubViewport/GameBoard" unique_id=404980827 instance=ExtResource("11_8e0k8")]
-position = Vector2(56, 41)
-class_info = SubResource("Resource_82q0e")
+[node name="unit_map" parent="SubViewportContainer/SubViewport/GameBoard" unique_id=1824276446 instance=ExtResource("11_8e0k8")]
+position = Vector2(40, 41)
 ally = false
-unit_name = "filler"
+class_tres = ExtResource("7_m34gv")
+max_HP = 15
+HP = 20
 inventory = Array[ExtResource("10_8e0k8")]([ExtResource("11_5rr4v")])
 
-[node name="cav" parent="SubViewportContainer/SubViewport/GameBoard" unique_id=1824276446 instance=ExtResource("11_8e0k8")]
-position = Vector2(136, 73)
-class_info = SubResource("Resource_3lwp1")
-unit_name = "filler"
-inventory = Array[ExtResource("10_8e0k8")]([ExtResource("11_5rr4v"), ExtResource("14_8lroy")])
+[node name="unit_map2" parent="SubViewportContainer/SubViewport/GameBoard" unique_id=480651060 instance=ExtResource("11_8e0k8")]
+position = Vector2(40, 89)
+class_tres = ExtResource("10_2hfw3")
+inventory = Array[ExtResource("10_8e0k8")]([ExtResource("14_8lroy"), ExtResource("11_5rr4v")])
 
 [node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=326008641]
 offset_left = -15.0

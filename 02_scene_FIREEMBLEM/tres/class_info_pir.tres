@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ClassInfo" format=3 uid="uid://bb6cypc43f7uk"]
+
+[ext_resource type="SpriteFrames" uid="uid://crejq4ubffavj" path="res://02_scene_FIREEMBLEM/tres/battle_peg_sprites.tres" id="1_yph74"]
+[ext_resource type="SpriteFrames" uid="uid://ccxqegxhsitdj" path="res://02_scene_FIREEMBLEM/tres/map_pir.tres" id="2_hsne4"]
+[ext_resource type="Script" uid="uid://bijii1yovdp2s" path="res://02_scene_FIREEMBLEM/tres/class_info.gd" id="3_aonc5"]
+
+[resource]
+script = ExtResource("3_aonc5")
+FEclass = 2
+move_range = 5
+map_sprite_tres = ExtResource("2_hsne4")
+battle_sprite_tres = ExtResource("1_yph74")
+usable_weapons = 4
+metadata/_custom_type_script = "uid://bijii1yovdp2s"

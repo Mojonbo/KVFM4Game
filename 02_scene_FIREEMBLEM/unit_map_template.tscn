@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d00vq6cqcb41j" path="res://02_scene_FIREEMBLEM/unit_map.gd" id="1_82q0e"]
 [ext_resource type="Shader" uid="uid://tf3fv4w7j3n8" path="res://02_scene_FIREEMBLEM/palette_swap.gdshader" id="2_dqa5j"]
 [ext_resource type="Texture2D" uid="uid://bthx464sm1nle" path="res://02_scene_FIREEMBLEM/graphics_2d/palettes.png" id="3_8l5mx"]
-[ext_resource type="SpriteFrames" uid="uid://bfibyi2l2f126" path="res://02_scene_FIREEMBLEM/tres/map_cav.tres" id="4_kxkwu"]
+[ext_resource type="SpriteFrames" uid="uid://ccxqegxhsitdj" path="res://02_scene_FIREEMBLEM/tres/map_pir.tres" id="4_82q0e"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mfk6k"]
 resource_local_to_scene = true
@@ -26,6 +26,7 @@ loop = false
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PathFollow2D" unique_id=1475481994]
 y_sort_enabled = true
 material = SubResource("ShaderMaterial_mfk6k")
-sprite_frames = ExtResource("4_kxkwu")
-animation = &"highlight"
+sprite_frames = ExtResource("4_82q0e")
+animation = &"move_up"
+frame_progress = 0.61449116
 offset = Vector2(0, -8)

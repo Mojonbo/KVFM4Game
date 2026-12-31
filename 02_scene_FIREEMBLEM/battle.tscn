@@ -219,6 +219,32 @@ animations = [{
 "speed": 30.0
 }]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ddwy1"]
+load_path = "res://.godot/imported/hp_empty.png-8b294d049bb55daf7bec484d7e618ac5.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63tle"]
+atlas = SubResource("CompressedTexture2D_ddwy1")
+region = Rect2(0, 0, 31, 6)
+filter_clip = true
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0th67"]
+load_path = "res://.godot/imported/hp_hull.png-685d26a48f3f3dfef399c919c7590422.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yq2d3"]
+atlas = SubResource("CompressedTexture2D_0th67")
+region = Rect2(0, 0, 30, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etpeq"]
+atlas = SubResource("CompressedTexture2D_ddwy1")
+region = Rect2(0, 0, 31, 6)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y85bg"]
+atlas = SubResource("CompressedTexture2D_0th67")
+region = Rect2(0, 0, 30, 0)
+filter_clip = true
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_dp1t8"]
 atlas = ExtResource("8_wxrxk")
 region = Rect2(21, 0, 7, 10)
@@ -319,6 +345,13 @@ frame = 17
 frame_progress = 1.0
 centered = false
 
+[node name="enemymiss" type="AnimatedSprite2D" parent="." unique_id=1218222262]
+z_index = 3
+sprite_frames = SubResource("SpriteFrames_3lwp1")
+frame = 17
+frame_progress = 1.0
+centered = false
+
 [node name="hit" type="AnimatedSprite2D" parent="." unique_id=2004565887]
 material = SubResource("CanvasItemMaterial_oypp3")
 sprite_frames = SubResource("SpriteFrames_le3q8")
@@ -332,6 +365,8 @@ offset_left = 29.0
 offset_top = 146.0
 offset_right = 60.0
 offset_bottom = 152.0
+texture_under = SubResource("AtlasTexture_63tle")
+texture_progress = SubResource("AtlasTexture_yq2d3")
 
 [node name="hpbarright" parent="." unique_id=714356285 instance=ExtResource("5_pdrmw")]
 z_index = 10
@@ -339,6 +374,8 @@ offset_left = 150.0
 offset_top = 146.0
 offset_right = 181.0
 offset_bottom = 152.0
+texture_under = SubResource("AtlasTexture_etpeq")
+texture_progress = SubResource("AtlasTexture_y85bg")
 
 [node name="wepleft" type="Sprite2D" parent="." unique_id=1833883592]
 z_index = 2
@@ -473,4 +510,6 @@ text = "Ribbed"
 horizontal_alignment = 1
 
 [connection signal="animation_finished" from="miss" to="." method="on_attack_result_finish"]
+[connection signal="animation_finished" from="enemymiss" to="." method="on_enemy_attack_result_finish"]
 [connection signal="hp_change_done" from="hpbarleft" to="." method="on_attack_result_finish"]
+[connection signal="hp_change_done" from="hpbarright" to="." method="on_enemy_attack_result_finish"]

@@ -1,17 +1,21 @@
 [gd_scene format=3 uid="uid://bva4x7w3l3iv"]
 
-[ext_resource type="Texture2D" uid="uid://53iarodvdj55" path="res://02_scene_FIREEMBLEM/graphics_2d/hp_empty.png" id="1_ddwy1"]
-[ext_resource type="Texture2D" uid="uid://b73o6fwvfa1rb" path="res://02_scene_FIREEMBLEM/graphics_2d/hp_hull.png" id="2_tne27"]
 [ext_resource type="Script" uid="uid://5cluu7n32xwu" path="res://02_scene_FIREEMBLEM/hp_bar.gd" id="3_tne27"]
 [ext_resource type="FontFile" uid="uid://bjua48g071s73" path="res://02_scene_FIREEMBLEM/graphics_2d/fe_numbers.png" id="4_0th67"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3lwp1"]
-atlas = ExtResource("1_ddwy1")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ddwy1"]
+load_path = "res://.godot/imported/hp_empty.png-8b294d049bb55daf7bec484d7e618ac5.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tne27"]
+atlas = SubResource("CompressedTexture2D_ddwy1")
 region = Rect2(0, 0, 31, 6)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_le3q8"]
-atlas = ExtResource("2_tne27")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0th67"]
+load_path = "res://.godot/imported/hp_hull.png-685d26a48f3f3dfef399c919c7590422.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikcqq"]
+atlas = SubResource("CompressedTexture2D_0th67")
 region = Rect2(0, 0, 30, 0)
 filter_clip = true
 
@@ -29,8 +33,8 @@ max_value = 30.0
 value = 25.0
 stretch_margin_left = 3
 stretch_margin_top = 5
-texture_under = SubResource("AtlasTexture_3lwp1")
-texture_progress = SubResource("AtlasTexture_le3q8")
+texture_under = SubResource("AtlasTexture_tne27")
+texture_progress = SubResource("AtlasTexture_ikcqq")
 script = ExtResource("3_tne27")
 
 [node name="HPleft" type="Label" parent="." unique_id=1100884144]

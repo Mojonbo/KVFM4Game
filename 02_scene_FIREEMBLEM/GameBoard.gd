@@ -151,7 +151,7 @@ func _check_actions(cell: Vector2) -> void:
 
 func _make_attack_menu() -> void:
 	weapon_menu = menu_scene.instantiate()
-	weapon_menu.initialize( 1, true, _active_unit.inventory, _active_unit.class_info.usable_weapons )
+	weapon_menu.initialize( 1, true, _active_unit.inventory, _active_unit.class_tres.usable_weapons )
 	weapon_menu.attack_item.connect(_make_combat_forecast, CONNECT_ONE_SHOT)
 	weapon_menu.cancel.connect(_check_actions, CONNECT_ONE_SHOT)
 	add_child(weapon_menu)

@@ -37,7 +37,7 @@ func initialize( newmode : MODE , attack_avail : bool = false, inv : Array[Itemt
 		$MarginContainer/VBoxContainer.add_child(wait_label)
 	else:
 		for i in inv:
-			if !bool( (usable_wep_bit<<1) & (1 << i.weptype) ): #bit flags don't align
+			if !bool( usable_wep_bit & i.weptype ): #bit flags don't align
 				continue
 			var new_label = itemrow_scene.instantiate()
 			new_label.item_to_use = i

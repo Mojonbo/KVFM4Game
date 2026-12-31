@@ -12,36 +12,38 @@ class_name Itemtres extends Resource
 @export_flags("SWORD", "LANCE", "AXE", "ANIMA", "DARK", "LIGHT") var weptype = 0
 
 func return_effectiveness( type1 : int, type2 : int ) -> int:
-	## Returns 1 if type1 is effective, 2 if type2 is effective, 0 if neutral
+	## Returns 1 if type1 is effective against type2, -1 if ineffective, 0 if neutral
+	if type1 == type2:
+		return 0
 	match type1:
-		1:
-			if type2 == 2:
-				return -1
-			elif type2 == 3:
-				return 1
 		2:
-			if type2 == 3:
-				return -1
-			elif type2 == 1:
-				return 1
-		3:
-			if type2 == 1:
-				return -1
-			elif type2 == 2:
-				return 1
-		4:
-			if type2 == 5:
+			if type2 == 4:
 				return -1
 			elif type2 == 6:
 				return 1
-		5:
+		4:
 			if type2 == 6:
+				return -1
+			elif type2 == 2:
+				return 1
+		6:
+			if type2 == 2:
 				return -1
 			elif type2 == 4:
 				return 1
-		_:
-			if type2 == 4:
+		10:
+			if type2 == 10:
 				return -1
-			elif type2 == 5:
+			elif type2 == 12:
+				return 1
+		8:
+			if type2 == 12:
+				return -1
+			elif type2 == 8:
+				return 1
+		_:
+			if type2 == 8:
+				return -1
+			elif type2 == 10:
 				return 1
 	return 0
