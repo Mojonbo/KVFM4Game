@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Itemtres" format=3 uid="uid://cpajfxu3hjevc"]
+
+[ext_resource type="Script" uid="uid://cjv4f7nebacg5" path="res://02_scene_FIREEMBLEM/tres/itemtres.gd" id="1_5m56y"]
+
+[resource]
+script = ExtResource("1_5m56y")
+wepname = "Iron axe"
+icon_rect = Rect2(137, 52, 16, 16)
+mt = 8
+hit = 75
+crit = 9
+weptype = 4
+metadata/_custom_type_script = "uid://cjv4f7nebacg5"

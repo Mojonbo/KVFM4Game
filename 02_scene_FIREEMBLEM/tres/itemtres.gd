@@ -16,34 +16,34 @@ func return_effectiveness( type1 : int, type2 : int ) -> int:
 	if type1 == type2:
 		return 0
 	match type1:
-		2:
-			if type2 == 4:
-				return -1
-			elif type2 == 6:
-				return 1
-		4:
-			if type2 == 6:
-				return -1
-			elif type2 == 2:
-				return 1
-		6:
+		1:
 			if type2 == 2:
 				return -1
 			elif type2 == 4:
 				return 1
-		10:
-			if type2 == 10:
+		2:
+			if type2 == 4:
 				return -1
-			elif type2 == 12:
+			elif type2 == 1:
+				return 1
+		4:
+			if type2 == 1:
+				return -1
+			elif type2 == 2:
 				return 1
 		8:
-			if type2 == 12:
+			if type2 == 16:
+				return -1
+			elif type2 == 32:
+				return 1
+		16:
+			if type2 == 32:
 				return -1
 			elif type2 == 8:
 				return 1
 		_:
 			if type2 == 8:
 				return -1
-			elif type2 == 10:
+			elif type2 == 16:
 				return 1
 	return 0

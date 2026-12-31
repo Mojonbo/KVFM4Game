@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bxw4mkxq4l8d6" path="res://03_scene_CATS/findboshi.gd" id="1_6ch1o"]
 [ext_resource type="Script" uid="uid://dtbr601sp7qcq" path="res://03_scene_CATS/tres/cats_tres.gd" id="2_yngby"]
-[ext_resource type="Resource" uid="uid://byxnien8dq6vp" path="res://03_scene_CATS/tres/2_1.tres" id="3_2ptle"]
+[ext_resource type="Resource" uid="uid://byxnien8dq6vp" path="res://03_scene_CATS/tres/06_mec.tres" id="3_2ptle"]
 [ext_resource type="Texture2D" uid="uid://ctv45yvspm0af" path="res://01_scene_COW/01_graphics_2d/bg.png" id="4_2ptle"]
-[ext_resource type="Resource" uid="uid://tve0w062ln6k" path="res://03_scene_CATS/tres/2_2.tres" id="4_w1oem"]
-[ext_resource type="Resource" uid="uid://qgib0v364vqk" path="res://03_scene_CATS/tres/2_3.tres" id="5_wr0jp"]
+[ext_resource type="Resource" uid="uid://tve0w062ln6k" path="res://03_scene_CATS/tres/07_mec.tres" id="4_w1oem"]
+[ext_resource type="Resource" uid="uid://qgib0v364vqk" path="res://03_scene_CATS/tres/02_3.tres" id="5_wr0jp"]
 [ext_resource type="Texture2D" uid="uid://c40415juaeplt" path="res://03_scene_CATS/graphics_2d/cursor.png" id="6_t2ich"]
 [ext_resource type="Texture2D" uid="uid://beyg2dcsondqi" path="res://03_scene_CATS/graphics_2d/circ1.png" id="8_w1oem"]
 [ext_resource type="Texture2D" uid="uid://bglkski21gj8k" path="res://03_scene_CATS/graphics_2d/circ2.png" id="9_wr0jp"]

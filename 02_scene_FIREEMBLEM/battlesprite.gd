@@ -56,15 +56,15 @@ func set_enemy() -> void:
 	self.scale.x = -1
 	$AnimatedSprite2D.material.set_shader_parameter("palette_row", 1)
 	$mask/AnimatedSprite2D2.material.set_shader_parameter("palette_row", 1)
-	$frontsprite.material.set_shader_parameter("palette_row", 0)
+	$frontsprite.material.set_shader_parameter("palette_row", 1)
 
 func return_to_default() -> void:
 	attacking = false
 	$AnimatedSprite2D.play( "default_" + str(weapon) )
-	$AnimatedSprite2D.z_index = 0
+	$AnimatedSprite2D.z_index = 1
 	$mask.visible = true
 	$mask/AnimatedSprite2D2.play( "default_" + str(weapon) )
-	$mask.z_index = 2
+	$mask.z_index = 3
 	$frontsprite.visible = false
 
 func attack() -> void:
@@ -72,17 +72,20 @@ func attack() -> void:
 	$AnimatedSprite2D.z_index = battle_z
 	$AnimatedSprite2D.play("atk_%s_begin" % str(weapon) )
 	attacking = true
-	if $frontsprite.sprite_frames != null:
+	#if $frontsprite.sprite_frames != null:
+	if battle_z < 1:
 		$frontsprite.visible = true
 		$frontsprite.play("atk_%s_begin" % str(weapon) )
 
 func finish_attack() -> void:
 	$AnimatedSprite2D.play("atk_%s_end" % str(weapon) )
 	paused = false
-	if $frontsprite.sprite_frames != null:
+	#if $frontsprite.sprite_frames != null:
+	if battle_z < 1:
 		$frontsprite.play("atk_%s_end" % str(weapon) )
 
 func dodge() -> void:
+	$AnimatedSprite2D.z_index = 0
 	$mask.visible = false
 	$AnimatedSprite2D.play("dodge_%s" % str(weapon) )
 
@@ -92,10 +95,11 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		attack_land.emit()
 		$AnimatedSprite2D.play("atk_%s_pause" % str(weapon))
 		paused = true
-		if $frontsprite.sprite_frames != null:
+		#if $frontsprite.sprite_frames != null:
+		if battle_z < 1:
 			$frontsprite.play("atk_%s_pause" % str(weapon) )
-
 	elif !paused:
+		paused = false
 		return_to_default()
 		await get_tree().create_timer(0.5).timeout
 		finished_attacking.emit()

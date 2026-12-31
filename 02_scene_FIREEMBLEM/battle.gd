@@ -24,19 +24,22 @@ var shake_decay : float
 signal finished
 
 func _ready() -> void:
+	$miss.visible = false
+	$enemymiss.visible = false
 	ally_wep = ally_info.inventory[0]
 	enemy_wep = enemy_info.inventory[0]
 	set_ally( "grass" ) #TODO recognize this from unit info
-	ally_class.attack_land.connect(on_ally_attack_land)
-	ally_class.finished_attacking.connect(emit_finish)
+	ally_class.attack_land.connect(on_ally_attack_land, CONNECT_ONE_SHOT)
+	ally_class.finished_attacking.connect(emit_finish, CONNECT_ONE_SHOT)
 	set_enemy( "forest")
-	enemy_class.attack_land.connect(on_enemy_attack_land)
+	enemy_class.attack_land.connect(on_enemy_attack_land, CONNECT_ONE_SHOT)
 	calc_stats()
 	await get_tree().create_timer(1.0).timeout
 	ally_class.attack()
 
 func on_ally_attack_land() -> void:
 	if destined_to_miss:
+		$miss.visible = true
 		$miss.play("default")
 		enemy_class.dodge()
 	else:
@@ -51,6 +54,7 @@ func on_enemy_attack_land() -> void:
 		$hpbarright.change_value(-int($leftstats/dmg.text))
 		_shake(5.0)
 	else:
+		$enemymiss.visible = true
 		$enemymiss.play("default")
 		ally_class.dodge()
 

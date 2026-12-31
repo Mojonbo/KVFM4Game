@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://vh2xeh0ph8de" path="res://02_scene_FIREEMBLEM/graphics_2d/peg/dodge_l2.png" id="30_oi7um"]
 
 [resource]
+resource_local_to_scene = true
 animations = [{
 "frames": [{
 "duration": 1.0,

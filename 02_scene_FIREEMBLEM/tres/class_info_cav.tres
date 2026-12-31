@@ -8,6 +8,6 @@
 script = ExtResource("3_85umv")
 map_sprite_tres = ExtResource("2_ba6do")
 battle_sprite_tres = ExtResource("1_ov024")
-battle_z = 1
+battle_z = 2
 usable_weapons = 3
 metadata/_custom_type_script = "uid://bijii1yovdp2s"

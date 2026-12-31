@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://vvmadnkaehdm" path="res://02_scene_FIREEMBLEM/graphics_2d/pirate/dodge_02.png" id="11_vw28b"]
 
 [resource]
+resource_local_to_scene = true
 animations = [{
 "frames": [{
 "duration": 5.0,
@@ -21,16 +22,16 @@ animations = [{
 "duration": 10.0,
 "texture": ExtResource("2_eflm2")
 }, {
-"duration": 2.0,
+"duration": 1.0,
 "texture": ExtResource("3_x1tpd")
 }, {
-"duration": 2.0,
+"duration": 1.0,
 "texture": ExtResource("4_gxgia")
 }, {
-"duration": 2.0,
+"duration": 1.0,
 "texture": ExtResource("5_ek75q")
 }, {
-"duration": 2.0,
+"duration": 1.0,
 "texture": ExtResource("6_hyix7")
 }, {
 "duration": 1.0,
@@ -41,7 +42,7 @@ animations = [{
 "speed": 30.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 3.0,
 "texture": ExtResource("8_b1276")
 }, {
 "duration": 2.0,
@@ -71,13 +72,19 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_81isa")
 }, {
-"duration": 2.0,
+"duration": 3.0,
 "texture": ExtResource("10_aqc4u")
 }, {
 "duration": 20.0,
 "texture": ExtResource("11_vw28b")
+}, {
+"duration": 3.0,
+"texture": ExtResource("10_aqc4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_81isa")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"dodge_4",
 "speed": 30.0
 }]
